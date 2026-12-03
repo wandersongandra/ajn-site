@@ -13,10 +13,10 @@ export const orcamentoLtcat = {
 	],
 	sections: [
 		{
-			heading: 'Orçamento de LTCAT com escopo definido para sua operação',
+			heading: 'O que define o orçamento do LTCAT',
 			paragraphs: [
-				'A elaboração do LTCAT exige análise das condições de trabalho e das exposições a agentes nocivos pertinentes à finalidade previdenciária do laudo. A AJN inicia o atendimento com a compreensão das atividades, dos ambientes e da documentação disponível.',
-				'A partir dessas informações, a equipe pode organizar uma proposta com as etapas e entregáveis previstos, sujeitos à avaliação técnica das condições encontradas.',
+				'O orçamento leva em conta quantas unidades, setores, funções e turnos precisam ser avaliados, quais registros técnicos já existem e se será necessário realizar visitas ou medições.',
+				'Para comparar propostas, confirme se elas cobrem as mesmas unidades, funções, visitas e medições, quem assina o laudo e em que situações haverá uma etapa complementar.',
 			],
 		},
 		{
@@ -37,7 +37,7 @@ export const orcamentoLtcat = {
 			heading: 'Informações que agilizam sua proposta',
 			paragraphs: [
 				'Informe a cidade, a quantidade de unidades, o ramo de atividade, as funções a serem avaliadas e o prazo desejado. Se a empresa já dispõe de PGR, inventário de riscos ou avaliações anteriores, esses materiais podem auxiliar a análise inicial.',
-				'O LTCAT fornece elementos para a avaliação previdenciária da exposição ocupacional, mas não substitui os programas de prevenção nem determina automaticamente o direito à aposentadoria especial.',
+				{ segments: ['Tem dúvida sobre a finalidade do documento? Veja ', { text: 'o que a emissão do LTCAT envolve', href: '/emissao-ltcat/' }, '. Não envie prontuários ou dados de trabalhadores no primeiro contato.'] },
 			],
 		},
 		{

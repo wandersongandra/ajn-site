@@ -43,7 +43,7 @@ export const keywordMap = {
 		secondaryKeywords: ['gerenciamento de riscos ocupacionais', 'inventário de riscos', 'plano de ação'],
 		intent: 'comercial',
 		title: 'Elaboração de PGR e gestão de riscos ocupacionais | AJN',
-		description: 'Elaboração de PGR com inventário de riscos ocupacionais e plano de ação conforme a NR-1. Entenda o escopo e solicite uma avaliação da AJN.',
+		description: 'Elaboração e revisão de PGR em Belo Horizonte, com inventário de riscos e plano de ação conforme a NR-1. Veja o escopo e peça orçamento à AJN.',
 	},
 	'/medicoes-ambientais-ocupacionais': {
 		primaryKeyword: 'medições ambientais ocupacionais',
@@ -105,8 +105,8 @@ export const keywordMap = {
 		primaryKeyword: 'PCMSO e ASO',
 		secondaryKeywords: ['saúde ocupacional', 'exames ocupacionais', 'gestão de ASOs'],
 		intent: 'comercial',
-		title: 'PCMSO e ASO: gestão da saúde ocupacional | AJN',
-		description: 'Gestão de PCMSO e ASOs compatível com os riscos ocupacionais, com acompanhamento de exames, documentos e retornos ao trabalho.',
+		title: 'Gestão de PCMSO e ASOs para empresas em BH | AJN',
+		description: 'Gestão de PCMSO e ASOs para empresas em Belo Horizonte. Entenda o papel da AJN, quem coordena o programa e como organizar os exames ocupacionais.',
 	},
 	'/servicos/pericias-em-periculosidade-e-insalubridade': {
 		primaryKeyword: 'perícia de insalubridade e periculosidade',
@@ -244,9 +244,9 @@ export const keywordMap = {
 		primaryKeyword: 'integração entre PGR e PCMSO',
 		secondaryKeywords: ['NR-1 e NR-7', 'inventário de riscos e exames', 'SST para empresas'],
 		intent: 'informacional',
-		title: 'Integração entre PGR e PCMSO conforme NR-1 e NR-7 | AJN',
-		description: 'Como integrar a elaboração do PGR e do PCMSO para que o inventário de riscos oriente os exames médicos ocupacionais e os eventos do eSocial.',
-		heading: 'Integração entre PGR e PCMSO nas empresas',
+		title: 'Como alinhar PGR e PCMSO na prática | AJN',
+		description: 'Entenda como o inventário de riscos orienta o PCMSO, o que RH e SST precisam conferir juntos e quando encaminhar mudanças ao médico responsável.',
+		heading: 'Como alinhar PGR e PCMSO na prática',
 	},
 	'/elaboracao-pgr-pcmso': {
 		primaryKeyword: 'elaboração de PGR e PCMSO',
@@ -429,7 +429,7 @@ export const keywordMap = {
 		secondaryKeywords: ['proposta técnica de LTCAT', 'Belo Horizonte e MG', 'laudo previdenciário'],
 		intent: 'transacional',
 		title: 'Orçamento de LTCAT para Empresas em BH e MG | AJN',
-		description: 'Solicite orçamento de LTCAT para sua empresa. Conheça as etapas de levantamento, avaliação de exposição, responsabilidade técnica e entrega do laudo.',
+		description: 'Vai cotar LTCAT em Belo Horizonte? Veja como unidades, funções, visitas e medições afetam o orçamento e o que comparar antes de contratar.',
 		heading: 'Orçamento de LTCAT para empresas',
 	},
 	'/orcamento-pgr': {
