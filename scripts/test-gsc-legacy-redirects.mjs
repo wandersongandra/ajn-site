@@ -58,3 +58,24 @@ test('URLs removidas ou estranhas não ganham redirecionamento enganoso', () => 
 		assert.equal(astroRoutes.has(path), false, `Astro não deve criar ${path}`);
 	}
 });
+
+test('aliases legados apontam diretamente a canônicas com barra final', () => {
+	assert.equal(astroRoutes.size, 62);
+	for (const [source, target] of astroRoutes) {
+		assert.ok(target.startsWith('/') && target.endsWith('/'), `Destino não canônico: ${source}`);
+		assert.equal(apacheDestination(source), target, `Apache: ${source}`);
+		assert.equal(apacheDestination(`${source}/`), target, `Apache com barra: ${source}`);
+		assert.ok(sitemapExclusions.has(source), `Sitemap publicou alias: ${source}`);
+		assert.ok(!astroRoutes.has(target.slice(0, -1)), `Destino também é alias: ${target}`);
+		assert.ok(catalogRoutes.has(target.slice(0, -1)), `Destino não consta no catálogo: ${target}`);
+	}
+});
+
+test('404 personalizado é um documento interno, não um destino de redirect', async () => {
+	assert.match(apache, /^ErrorDocument\s+404\s+\/404\.html\s*$/m);
+	assert.equal(apacheDestination('/404.html'), null);
+	const errorPage = await readFile('src/pages/404.astro', 'utf8');
+	assert.match(errorPage, /\bnoindex\b/);
+	assert.match(errorPage, /href="\/servicos\/"/);
+	assert.match(errorPage, /href="\/"/);
+});

@@ -84,7 +84,19 @@ try {
 				`no-js-${width} ${route}: botão sem comportamento não está acessível`);
 			if (route === '/servicos/') check(data.serviceCards === 13, `no-js-${width} /servicos/: cards não dependem do JS`);
 			if (route === '/blog/') check(data.blogCards >= 30, `no-js-${width} /blog/: artigos não dependem do JS`);
-			if (route === '/contato/') check(data.contactAlternatives === 2, `no-js-${width} /contato/: canais alternativos visíveis`);
+			if (route === '/') {
+				check(!(await page.locator('[data-ig-controls]').isVisible()), `no-js-${width}: controles sem comportamento ficam ocultos`);
+				check(await page.locator('#ajn-instagram-posts a[href]').count() === 6, `no-js-${width}: publicações mantêm links`);
+			}
+			if (route === '/contato/') {
+				check(data.contactAlternatives === 2, `no-js-${width} /contato/: canais alternativos visíveis`);
+				const contactForm = page.locator('[data-contact-form]');
+				if (await contactForm.count()) {
+					check(await contactForm.locator('button[type="submit"]').isDisabled(), `no-js-${width}: formulário não promete envio`);
+					check((await contactForm.locator('[data-contact-status]').textContent()).includes('WhatsApp ou e-mail'),
+						`no-js-${width}: alternativas explicadas junto ao botão`);
+				}
+			}
 			check(!data.overflow, `no-js-${width} ${route}: sem overflow horizontal`);
 			check(data.ariaHiddenTabStops === 0, `no-js-${width} ${route}: foco dentro de aria-hidden`);
 			await page.close();
@@ -106,6 +118,13 @@ try {
 	check(reducedState.reveals.every(({ opacity, visibility }) => opacity >= .98 && visibility !== 'hidden'),
 		'reduced-motion: conteúdo revelado permanece visível');
 	check(!reducedState.overflow, 'reduced-motion: sem overflow horizontal');
+	const controls = reducedHome.locator('[data-ig-controls]');
+	await controls.waitFor({ state: 'visible' });
+	check(await controls.isVisible(), 'com JS: controles do Instagram são revelados');
+	const nextPublication = controls.getByRole('button', { name: 'Ver próximas publicações' });
+	await nextPublication.click();
+	const rail = reducedHome.locator('#ajn-instagram-posts');
+	check(await rail.evaluate((element) => element.scrollLeft > 3), 'com JS: controle do Instagram move o trilho');
 	await reducedHome.close();
 
 	const mobilePage = await load(reducedContext, '/', 'keyboard-mobile');

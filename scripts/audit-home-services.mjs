@@ -41,7 +41,8 @@ for (const [index, card] of cards.entries()) {
 		check(!hrefs.has(link), `Destino duplicado: ${link}`);
 		hrefs.add(link);
 	}
-	check(/aria-label="Ver detalhes: [^"]+"/.test(card), `Card ${index + 1}: link sem nome acessível.`);
+	check(!/home-service-card__link"[^>]*aria-label=/.test(card) && card.includes("Ver serviço"),
+		`Card ${index + 1}: nome deve vir do conteúdo visível do link.`);
 	check(/<h3\b[^>]*>[^<]+<\/h3>/.test(card), `Card ${index + 1}: H3 ausente.`);
 	check(/<p\b[^>]*>[^<]+<\/p>/.test(card), `Card ${index + 1}: descrição ausente.`);
 	const img = card.match(/<img\b[^>]*>/)?.[0] ?? '';

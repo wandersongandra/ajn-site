@@ -47,7 +47,8 @@ for (const [i, card] of cards.entries()) {
   seenLinks.add(link);
   check(/<h3\b/.test(card), `Card ${i+1}: H3 semântico ausente.`);
   check(/<p\b/.test(card), `Card ${i+1}: descrição ausente.`);
-  check(/aria-label="Conhecer o serviço: /.test(card), `Card ${i+1}: link sem nome acessível.`);
+  check(!/service-index-card__link"[^>]*aria-label=/.test(card) && card.includes("Ver detalhes"),
+    `Card ${i+1}: nome deve vir do conteúdo visível do link.`);
   check(/alt=""/.test(image) && /decoding="async"/.test(image), `Card ${i+1}: imagem decorativa não otimizada para acessibilidade.`);
   check(Boolean(src) && /\.(webp|jpg)$/.test(src), `Card ${i+1}: imagem precisa ser WebP ou JPEG pré-otimizado, não PNG.`);
   if (src) {
