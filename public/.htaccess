@@ -9,7 +9,7 @@
 <IfModule mod_alias.c>
     # Compatibilidade com o sitemap legado; enviar crawlers ao índice atual.
     RedirectMatch 301 ^/sitemap\.xml/?$ https://ajnengenharia.com.br/sitemap-index.xml
-    RedirectMatch 301 ^/informacoes/?$ /mapa-site
+    RedirectMatch 301 ^/informacoes/?$ /mapa-site/
 
     # URLs editoriais do WordPress ainda rastreadas no Search Console (nov/2026).
     # Redirecionar apenas quando há conteúdo atual equivalente; páginas alheias
@@ -21,6 +21,9 @@
     # Endereços legados de regularização AVCB com serviço equivalente ativo.
     RedirectMatch 301 ^/(regularizacao-avcb|avcb-auto-vistoria-do-corpo-bombeiros|renovacao-avcb-preco|renovacao-avcb|orcamento-avcb|avcb-custo|laudo-tecnico-avcb|avcb-orcamento|empresa-avcb)/?$ /servicos/regularizacao-de-imoveis-junto-ao-corpo-de-bombeiros/
 </IfModule>
+# Serve the AJN error page internally, retaining the original HTTP 404 status.
+ErrorDocument 404 /404.html
+
 # Keep this file in the published output; verify the headers on the real host.
 <IfModule mod_headers.c>
 	Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https:; script-src 'self' https://www.googletagmanager.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://region1.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://api.opengscgandra.tech; media-src 'self'; worker-src 'self'; manifest-src 'self'"
@@ -34,53 +37,53 @@
 
 # Remoção 2026-10: elétrica, elevadores, SPDA e cabeamento
 <IfModule mod_alias.c>
-    RedirectMatch 301 ^/analise-projetos-eletricos-bh/?$ /servicos
-    RedirectMatch 301 ^/elevacao-vertical/?$ /servicos
-    RedirectMatch 301 ^/elevador-bh/?$ /servicos
-    RedirectMatch 301 ^/empresa-elevador/?$ /servicos
-    RedirectMatch 301 ^/empresa-elevador-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/empresa-escada-rolante/?$ /servicos
-    RedirectMatch 301 ^/empresa-plataforma-elevatoria/?$ /servicos
-    RedirectMatch 301 ^/empresa-projeto-eletrico/?$ /servicos
-    RedirectMatch 301 ^/empresa-projeto-eletrico-bh/?$ /servicos
-    RedirectMatch 301 ^/empresas-elevadores-bh/?$ /servicos
-    RedirectMatch 301 ^/empresas-manutencao-elevadores-bh/?$ /servicos
-    RedirectMatch 301 ^/escada-rolante/?$ /servicos
-    RedirectMatch 301 ^/escada-rolante-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/escada-rolante-bh/?$ /servicos
-    RedirectMatch 301 ^/instalacao-predial-eletrica/?$ /servicos
-    RedirectMatch 301 ^/instalacoes-eletricas-projeto/?$ /servicos
-    RedirectMatch 301 ^/manutencao-elevadores-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/manutencao-elevadores-bh/?$ /servicos
-    RedirectMatch 301 ^/orcamento-projeto-eletrico/?$ /servicos
-    RedirectMatch 301 ^/plataforma-acessibilidade/?$ /servicos
-    RedirectMatch 301 ^/plataforma-acessibilidade-bh/?$ /servicos
-    RedirectMatch 301 ^/plataforma-acessibilidade-preco/?$ /servicos
-    RedirectMatch 301 ^/plataforma-elevatoria/?$ /servicos
-    RedirectMatch 301 ^/plataforma-elevatoria-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/plataforma-elevatoria-bh/?$ /servicos
-    RedirectMatch 301 ^/plataforma-elevatoria-preco/?$ /servicos
-    RedirectMatch 301 ^/preco-projetos-eletricos/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-bh/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-comercial/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-industrial/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-industrial-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-industrial-preco/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-preco/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-residencial/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-residencial-belo-horizonte/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-residencial-completo/?$ /servicos
-    RedirectMatch 301 ^/projeto-eletrico-residencial-orcamento/?$ /servicos
-    RedirectMatch 301 ^/projeto-instalacao-eletrica-residencial/?$ /servicos
-    RedirectMatch 301 ^/projeto-instalacoes-eletricas/?$ /servicos
-    RedirectMatch 301 ^/projetos-eletricos-orcamento/?$ /servicos
-    RedirectMatch 301 ^/projetos-eletricos-prediais/?$ /servicos
-    RedirectMatch 301 ^/projetos-engenharia-eletrica/?$ /servicos
-    RedirectMatch 301 ^/projetos-instalacoes-eletricas-prediais/?$ /servicos
-    RedirectMatch 301 ^/servico-projeto-eletrico/?$ /servicos
-    RedirectMatch 301 ^/projetos-spda/?$ /servicos
-    RedirectMatch 301 ^/projetos-cabeamento-estruturado/?$ /servicos
-    RedirectMatch 301 ^/servicos/projetos-eletricos-residenciais-comerciais-e-prediais-com-foco-em-qualidade-prazo-e-economia/?$ /servicos
+    RedirectMatch 301 ^/analise-projetos-eletricos-bh/?$ /servicos/
+    RedirectMatch 301 ^/elevacao-vertical/?$ /servicos/
+    RedirectMatch 301 ^/elevador-bh/?$ /servicos/
+    RedirectMatch 301 ^/empresa-elevador/?$ /servicos/
+    RedirectMatch 301 ^/empresa-elevador-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/empresa-escada-rolante/?$ /servicos/
+    RedirectMatch 301 ^/empresa-plataforma-elevatoria/?$ /servicos/
+    RedirectMatch 301 ^/empresa-projeto-eletrico/?$ /servicos/
+    RedirectMatch 301 ^/empresa-projeto-eletrico-bh/?$ /servicos/
+    RedirectMatch 301 ^/empresas-elevadores-bh/?$ /servicos/
+    RedirectMatch 301 ^/empresas-manutencao-elevadores-bh/?$ /servicos/
+    RedirectMatch 301 ^/escada-rolante/?$ /servicos/
+    RedirectMatch 301 ^/escada-rolante-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/escada-rolante-bh/?$ /servicos/
+    RedirectMatch 301 ^/instalacao-predial-eletrica/?$ /servicos/
+    RedirectMatch 301 ^/instalacoes-eletricas-projeto/?$ /servicos/
+    RedirectMatch 301 ^/manutencao-elevadores-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/manutencao-elevadores-bh/?$ /servicos/
+    RedirectMatch 301 ^/orcamento-projeto-eletrico/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-acessibilidade/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-acessibilidade-bh/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-acessibilidade-preco/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-elevatoria/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-elevatoria-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-elevatoria-bh/?$ /servicos/
+    RedirectMatch 301 ^/plataforma-elevatoria-preco/?$ /servicos/
+    RedirectMatch 301 ^/preco-projetos-eletricos/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-bh/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-comercial/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-industrial/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-industrial-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-industrial-preco/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-preco/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-residencial/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-residencial-belo-horizonte/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-residencial-completo/?$ /servicos/
+    RedirectMatch 301 ^/projeto-eletrico-residencial-orcamento/?$ /servicos/
+    RedirectMatch 301 ^/projeto-instalacao-eletrica-residencial/?$ /servicos/
+    RedirectMatch 301 ^/projeto-instalacoes-eletricas/?$ /servicos/
+    RedirectMatch 301 ^/projetos-eletricos-orcamento/?$ /servicos/
+    RedirectMatch 301 ^/projetos-eletricos-prediais/?$ /servicos/
+    RedirectMatch 301 ^/projetos-engenharia-eletrica/?$ /servicos/
+    RedirectMatch 301 ^/projetos-instalacoes-eletricas-prediais/?$ /servicos/
+    RedirectMatch 301 ^/servico-projeto-eletrico/?$ /servicos/
+    RedirectMatch 301 ^/projetos-spda/?$ /servicos/
+    RedirectMatch 301 ^/projetos-cabeamento-estruturado/?$ /servicos/
+    RedirectMatch 301 ^/servicos/projetos-eletricos-residenciais-comerciais-e-prediais-com-foco-em-qualidade-prazo-e-economia/?$ /servicos/
 </IfModule>

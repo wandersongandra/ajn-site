@@ -73,7 +73,7 @@ const availablePosts = posts.map((post) => ({
         <p>Treinamentos, visitas técnicas e orientações sobre segurança do trabalho publicados em nosso Instagram.</p>
       </div>
       <div class="instagram-highlights__tools">
-        <div class="instagram-highlights__controls" role="group" aria-label="Navegar pelas publicações">
+        <div class="instagram-highlights__controls" data-ig-controls hidden role="group" aria-label="Navegar pelas publicações">
           <button type="button" data-ig-scroll="previous" aria-controls="ajn-instagram-posts" aria-label="Ver publicações anteriores">←</button>
           <button type="button" data-ig-scroll="next" aria-controls="ajn-instagram-posts" aria-label="Ver próximas publicações">→</button>
         </div>
@@ -117,6 +117,7 @@ const availablePosts = posts.map((post) => ({
   .instagram-highlights__heading p:not(.instagram-highlights__eyebrow) { max-width: 65ch; color: var(--ink); margin: 0; line-height: 1.65; }
   .instagram-highlights__tools { display: flex; align-items: center; gap: 1.15rem; }
   .instagram-highlights__controls { display: flex; align-items: center; gap: .5rem; }
+  .instagram-highlights__controls[hidden] { display: none; }
   .instagram-highlights__controls button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #9db7a0; background: #fff; border-radius: 50%; color: var(--brand-dark); font-size: 1.25rem; cursor: pointer; }
   .instagram-highlights__controls button:hover { border-color: #256438; background: #edf4ed; }
   .instagram-highlights__controls button:focus-visible { outline: 3px solid #276e3f; outline-offset: 3px; }

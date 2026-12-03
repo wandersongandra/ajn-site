@@ -58,9 +58,9 @@ for (const [name, page] of [['Home', headerCheck],['Sobre nós', footerCheck],['
 	check(footer.includes('href="/mapa-site/"'), `${name}: mapa não está no rodapé.`);
 }
 
-check(/RedirectMatch\s+301\s+\^\/informacoes\/\?\$\s+\/mapa-site/.test(serverRules),
+check(/RedirectMatch\s+301\s+\^\/informacoes\/\?\$\s+\/mapa-site\/\s*$/m.test(serverRules),
 	'Hostinger precisa de HTTP 301 em .htaccess para /informacoes e /informacoes/.');
-check(routing.includes("'/informacoes': { destination: '/mapa-site', status: 301 }"),
+check(routing.includes("'/informacoes': { destination: '/mapa-site/', status: 301 }"),
 	'Fallback de redirecionamento do Astro está ausente.');
 let redirectHtml = '';
 for(const path of ['dist/informacoes/index.html','dist/informacoes.html']) {

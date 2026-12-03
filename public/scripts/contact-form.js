@@ -44,6 +44,7 @@
     let retrySnapshot = '';
 
     if (!status || !submit) return;
+    status.textContent = 'Preencha os campos obrigatórios para enviar a mensagem.';
     submit.disabled = false;
 
     form.addEventListener('submit', async (event) => {

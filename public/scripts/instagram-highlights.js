@@ -7,6 +7,7 @@
   const rail = section.querySelector('#ajn-instagram-posts');
   if (!rail) return;
 
+  const controls = section.querySelector('[data-ig-controls]');
   const previous = section.querySelector('[data-ig-scroll="previous"]');
   const next = section.querySelector('[data-ig-scroll="next"]');
 
@@ -36,6 +37,7 @@
 
   previous?.addEventListener('click', () => scrollItems(-1));
   next?.addEventListener('click', () => scrollItems(1));
+  if (controls && previous && next) controls.hidden = false;
   rail.addEventListener('scroll', scheduleControlsSync, { passive: true });
   window.addEventListener('resize', scheduleControlsSync, { passive: true });
   if ('ResizeObserver' in window) {

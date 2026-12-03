@@ -106,8 +106,8 @@ const contactEndpoint = (() => {
 	
 					<div class="contact-form__field">
 						<label for="contact-attachment">Anexo</label>
-						<input id="contact-attachment" name="anexo" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
-						<small>PDF, DOC, DOCX, JPG ou PNG.</small>
+						<input id="contact-attachment" name="anexo" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-describedby="contact-attachment-help" />
+						<small id="contact-attachment-help">PDF, DOC, DOCX, JPG ou PNG. Não anexe ASO, laudo individual ou dados de saúde neste primeiro contato.</small>
 					</div>
 	
 					<div class="contact-form__field">
@@ -121,7 +121,7 @@ const contactEndpoint = (() => {
 					<button class="button" type="submit" disabled>Enviar mensagem</button>
 					<p id="contact-form-help" class="contact-form__help">* Campos obrigatórios.</p>
 					<p id="contact-form-status" class="contact-form__status" data-contact-status role="status" aria-live="polite" tabindex="-1">
-						Preencha os campos obrigatórios para enviar a mensagem.
+						Se o botão continuar desabilitado, fale com a AJN pelo WhatsApp ou e-mail abaixo.
 					</p>
 				</form>
 			</section>

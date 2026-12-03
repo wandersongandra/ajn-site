@@ -2723,6 +2723,9 @@ h3 { font-size: var(--type-h3); font-weight: var(--font-weight-emphasis); letter
 .legal-document__contact { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.25rem; margin: 1rem 0 1.35rem; border-left: 3px solid var(--primary); background: var(--surface-muted); color: var(--muted); font-size: .92rem; font-style: normal; line-height: 1.65; }
 .legal-document__contact strong { color: var(--ink); }
 .contact-form__privacy { max-width: 65ch; margin-bottom: .75rem; font-size: .875rem; }
+.contact-form__privacy a,
+.service-detail-wp__content p a:not(.button),
+.detail-layout__main.reading-surface p a:not(.button) { text-decoration: underline; text-underline-offset: .18em; }
 .legal-document a:not(.button) { text-underline-offset: .2em; }
 @media (max-width: 640px) {
   .legal-document__contents ul { grid-template-columns: 1fr; }

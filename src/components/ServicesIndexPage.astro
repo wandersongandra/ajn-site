@@ -30,7 +30,7 @@ import { serviceIndexGroups } from '../content/services/catalog';
           <div class="service-index-grid">
             {group.services.map((service, index) => (
               <article class="service-index-card" data-service-card data-service-searchable={[service.title, service.description].join(' ')}>
-                <a class="service-index-card__link" href={service.href} aria-label={`Conhecer o serviço: ${service.title}`}>
+                <a class="service-index-card__link" href={service.href}>
                   <img
                     class="service-index-card__image"
                     src={service.image}
