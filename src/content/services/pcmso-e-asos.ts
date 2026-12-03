@@ -30,6 +30,13 @@ export const servicePage = {
       ] }],
     },
     {
+      heading: 'Quem coordena o programa e onde os exames são feitos?',
+      paragraphs: [
+        'O planejamento do PCMSO cabe ao médico responsável. O ASO é emitido pelo médico que realiza o exame ocupacional. A AJN apoia a empresa na organização dos encaminhamentos, prazos e documentos de acordo com o serviço contratado.',
+        'Antes de encaminhar trabalhadores, confirme com a equipe quem fará o atendimento, em qual local, como agendar e como os ASOs serão disponibilizados. Não envie exames, prontuários ou dados de saúde no pedido inicial de orçamento.',
+      ],
+    },
+    {
       heading: 'Sigilo e documentação',
       paragraphs: [
         'Dados de saúde ocupacional exigem tratamento cuidadoso. Os registros médicos devem permanecer sob a responsabilidade dos profissionais habilitados e com acesso restrito, conforme as obrigações aplicáveis.',

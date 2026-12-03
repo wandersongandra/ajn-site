@@ -22,7 +22,7 @@ export const elaboracaoPgrPcmso = {
 		{
 			heading: 'O que compõe a entrega técnica de PGR e PCMSO',
 			paragraphs: [
-				'Ao contratar a elaboração conjunta com a AJN Consultoria e Engenharia, a empresa recebe a documentação estruturada conforme os requisitos normativos vigentes:',
+				'Na contratação conjunta com a AJN, a proposta delimita unidades, etapas de campo, entregáveis e responsabilidades técnicas. Conforme o escopo, o trabalho pode incluir:',
 			],
 			lists: [
 				{
@@ -30,7 +30,7 @@ export const elaboracaoPgrPcmso = {
 						'Reconhecimento in loco dos setores, postos de trabalho, máquinas, produtos químicos e rotinas operacionais;',
 						'Inventário de riscos ocupacionais do PGR contendo identificação de perigos, fontes geradoras, grupos de exposição, avaliação de severidade e probabilidade e medidas de prevenção existentes;',
 						'Plano de ação do PGR com cronograma de implantação, prioridades de controle e aferição das melhorias;',
-						'Documento-base do PCMSO assinado por médico do trabalho responsável, com matriz de exames ocupacionais por função e diretrizes de vigilância da saúde.',
+						'PCMSO sob responsabilidade médica, com planejamento dos exames aplicáveis e diretrizes de acompanhamento da saúde ocupacional.',
 					],
 				},
 			],
@@ -38,6 +38,7 @@ export const elaboracaoPgrPcmso = {
 		{
 			heading: 'Informações necessárias para dimensionar a proposta',
 			paragraphs: [
+				{ segments: ['Para entender a ligação entre os documentos, leia o ', { text: 'guia de integração entre PGR e PCMSO', href: '/elaboracao-do-pgr-pcmso/' }, '.'] },
 				'O escopo de elaboração varia conforme o grau de risco da atividade, a quantidade de estabelecimentos (CNPJs ou canteiros de obra), o número de trabalhadores e a necessidade de medições quantitativas de agentes físicos ou químicos.',
 				{
 					segments: [
@@ -53,7 +54,7 @@ export const elaboracaoPgrPcmso = {
 		{
 			heading: 'Fale com a AJN para cotar PGR e PCMSO',
 			paragraphs: [
-				'Informe os dados básicos da sua operação em Belo Horizonte ou interior de Minas Gerais para que nossa equipe apresente uma proposta técnica detalhada.',
+				'Informe a cidade, o número de unidades e trabalhadores, o ramo e o prazo desejado. Diga se a empresa já tem PGR ou PCMSO e se precisa de elaboração ou revisão. Não encaminhe exames nem prontuários na cotação inicial.',
 				{
 					segments: [
 						'Ligue para ',

@@ -14,6 +14,11 @@ const paths = {
 	orcamentoPcmso: 'dist/orcamento-pcmso/index.html',
 	consultoriaPgr: 'dist/empresa-que-elabora-pgr/index.html',
 	pcmsoService: 'dist/servicos/pcmso-e-asos/index.html',
+	pgr: 'dist/elaboracao-pgr/index.html',
+	pgrPcmsoGuide: 'dist/elaboracao-do-pgr-pcmso/index.html',
+	pgrPcmsoQuote: 'dist/elaboracao-pgr-pcmso/index.html',
+	ltcat: 'dist/emissao-ltcat/index.html',
+	ltcatQuote: 'dist/orcamento-ltcat/index.html',
 };
 
 const pages = Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([key, file]) => [key, await readFile(file, 'utf8')])));
@@ -87,4 +92,52 @@ test('medição de ruído conecta pesquisa informativa à avaliação e ao conta
 	assert.match(title(pages.ruido), /Dosimetria de ruído ocupacional/);
 	assert.match(pages.ruido, /href="\/medicoes-ambientais-ocupacionais\/#dosimetria-de-ruido"/);
 	assert.match(pages.ruido, /href="\/contato\/"/);
+});
+
+
+test('páginas de contratação usam WhatsApp com mensagem de serviço e mantêm o formulário como alternativa', () => {
+	const anchor = /<p class="page-cta">\s*<a class="button" href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<\/a>/;
+	for (const [key, service, subject] of [
+		['pgr', 'PGR', 'elaboração ou revisão do PGR'],
+		['pgrPcmsoQuote', 'PGR e PCMSO', 'elaboração conjunta de PGR e PCMSO'],
+		['ltcat', 'LTCAT', 'emissão de LTCAT'],
+		['ltcatQuote', 'LTCAT', 'emissão de LTCAT'],
+		['orcamentoPcmso', 'PCMSO', 'gestão de PCMSO e ASOs para a empresa'],
+		['pcmsoService', 'PCMSO', 'gestão de PCMSO e ASOs para a empresa'],
+	]) {
+		const result = pages[key].match(anchor);
+		assert.ok(result, key + ': falta o botão com texto contextualizado');
+		const url = new URL(result[1]);
+		assert.equal(url.origin, 'https://wa.me');
+		assert.match(url.pathname, /^\/55\d{10,11}$/);
+		assert.deepEqual([...url.searchParams.keys()], ['text']);
+		assert.ok(url.searchParams.get('text').includes(subject));
+		assert.equal(result[2], `Pedir orçamento de ${service} pelo WhatsApp`);
+		assert.match(pages[key], /href="\/contato\/"/);
+	}
+	assert.match(pages.pgrPcmsoGuide, /class="page-cta">\s*<a class="button" href="\/contato\/">/);
+});
+
+test('PGR, PCMSO e LTCAT separam a intenção da página e mantêm os destinos canônicos', () => {
+	for (const [key, route] of [
+		['pgr', '/elaboracao-pgr/'],
+		['pgrPcmsoGuide', '/elaboracao-do-pgr-pcmso/'],
+		['pgrPcmsoQuote', '/elaboracao-pgr-pcmso/'],
+		['ltcat', '/emissao-ltcat/'],
+		['ltcatQuote', '/orcamento-ltcat/'],
+		['pcmsoService', '/servicos/pcmso-e-asos/'],
+	]) {
+		assert.ok(pages[key].includes(`rel="canonical" href="https://ajnengenharia.com.br${route}"`));
+		assert.equal((pages[key].match(/<h1\b/g) ?? []).length, 1, key);
+	}
+	assert.match(title(pages.pgrPcmsoGuide), /Como alinhar PGR e PCMSO/);
+	assert.doesNotMatch(pages.pgrPcmsoGuide, /Elaboração de do PGR/);
+	assert.match(pages.pgrPcmsoGuide, /href="\/elaboracao-pgr-pcmso\/">contratação conjunta/);
+	assert.match(pages.pgrPcmsoQuote, /href="\/elaboracao-do-pgr-pcmso\/">guia de integração/);
+	assert.match(pages.ltcat, /href="\/orcamento-ltcat\/">guia de orçamento/);
+	assert.match(pages.ltcatQuote, /href="\/emissao-ltcat\/">o que a emissão/);
+	assert.match(pages.ltcatQuote, /se elas cobrem as mesmas unidades/);
+	assert.match(pages.ltcat, /não garante aposentadoria especial/);
+	assert.match(pages.pcmsoService, /O ASO é emitido pelo médico que realiza o exame/);
+	assert.match(pages.pcmsoService, /Não envie exames, prontuários ou dados de saúde/);
 });

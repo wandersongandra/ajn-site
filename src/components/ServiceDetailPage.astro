@@ -1,6 +1,7 @@
 ---
 import ContentSections from './ContentSections.astro';
 import PageShell from './PageShell.astro';
+import { getSstQuote } from '../utils/sst-quote';
 import type { ServiceContent } from '../content/types';
 import { getRelatedClusterLinks, normalizeKeywordTerms } from '../utils/seo';
 import { absoluteSiteUrl, serializeJsonLd, siteOrigin } from '../utils/site';
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const quote = getSstQuote(page.path);
 const clusterLinks = getRelatedClusterLinks(page.path);
 const relatedTechnicalReading: Record<string, readonly { href: string; label: string }[]> = {
 	'/servicos/assessoria-e-consultoria-em-saude-ocupacional': [
@@ -117,7 +119,9 @@ const sections = page.sections.map((section, index) => index === 0 && section.he
 					)}
 				</nav>
 			)}
-			<p class="page-cta"><a class="button" href="/contato/">Entre em contato</a></p>
+			<p class="page-cta">{quote ? (
+				<a class="button" href={quote.href} target="_blank" rel="noopener noreferrer">{quote.label} pelo WhatsApp</a>
+			) : <a class="button" href="/contato/">Entre em contato</a>}</p>
 		</div>
 	</div>
 </PageShell>
