@@ -44,3 +44,6 @@ tests/visual/screenshots/
 
 # jetbrains setting folder
 .idea/
+
+# fotos tratadas geradas por scripts/photo-prep.mjs
+src/assets/fotos/

@@ -1,12 +1,14 @@
 ---
-import { Image } from 'astro:assets';
-import assessoria from '../assets/home-services/ajn/assessoria.webp';
-import pcmsoAsos from '../assets/home-services/pcmso-asos.webp';
-import esocial from '../assets/home-services/ajn/esocial.webp';
-import pericias from '../assets/home-services/ajn/pericias.webp';
-import incendio from '../assets/home-services/ajn/incendio.webp';
-import treinamentos from '../assets/home-services/ajn/treinamentos.webp';
+import Foto from './Foto.astro';
+import { foto } from '../utils/fotos';
 import { services } from '../data/home';
+
+const assessoria = foto('vistoria-canteiro');
+const pcmsoAsos = foto('equipe-obra-epi');
+const esocial = foto('profissional-conferindo-documentos');
+const pericias = foto('equipe-epi-area-escavada');
+const incendio = foto('hidrante-industrial');
+const treinamentos = foto('turma-em-sala-hemarcon');
 
 // Serviços publicados no catálogo; títulos e destinos mantêm correspondência.
 const featuredServices = [
@@ -32,16 +34,12 @@ const featuredServices = [
 			{featuredServices.map((service, index) => (
 				<article class="service-card" data-reveal style={`--reveal-delay: ${(index % 3) * 75}ms`}>
 					<a class="home-service-card__link" href={service.href} aria-label={`Ver detalhes: ${service.title}`}>
-						<Image
-							src={service.image}
-							alt=""
-							role="presentation"
-							format="webp"
-							quality={82}
+						<Foto
+							src={service.image.src}
+							focus={service.image.focus}
+							focusMobile={service.image.focusMobile}
 							widths={[320, 480, 640, 800]}
 							sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 47vw, 31vw"
-							loading="lazy"
-							decoding="async"
 						/>
 						<div class="service-card__content">
 							<h3>{service.title}</h3>
