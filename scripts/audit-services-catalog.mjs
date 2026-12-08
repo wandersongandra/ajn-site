@@ -39,8 +39,12 @@ let optimizedBytes = 0;
 const snapshots = [];
 for (const [i, card] of cards.entries()) {
   const link = card.match(/<a\b[^>]*class="service-index-card__link"[^>]*href="([^"]+)"[^>]*>/)?.[1];
-  const image = card.match(/<img\b[^>]*class="service-index-card__image"[^>]*>/)?.[0] ?? '';
+  const image = card.match(/<img\b[^>]*class="[^"]*\bservice-index-card__image\b[^"]*"[^>]*>/)?.[0] ?? '';
   const src = image.match(/\ssrc="([^"]+)"/)?.[1];
+  // Para <picture> (AVIF/WebP), o peso medido é o da menor variante servida (1x), não o da maior do fallback.
+  const picture = card.match(/<picture\b[^>]*>([\s\S]*?)<\/picture>/)?.[1] ?? '';
+  const avifSmallest = picture.match(/<source\b[^>]*type="image\/avif"[^>]*srcset="([^"\s]+)/)?.[1]
+    ?? picture.match(/<source\b[^>]*srcset="([^"\s]+)[^>]*type="image\/avif"/)?.[1];
   const text = card.match(/data-service-searchable="([^"]+)"/)?.[1] ?? '';
   check(Boolean(link) && link.startsWith('/'), `Card ${i+1}: o cartão inteiro deve ser um link.`);
   check(!seenLinks.has(link), `Card ${i+1}: link duplicado.`);
@@ -48,10 +52,11 @@ for (const [i, card] of cards.entries()) {
   check(/<h3\b/.test(card), `Card ${i+1}: H3 semântico ausente.`);
   check(/<p\b/.test(card), `Card ${i+1}: descrição ausente.`);
   check(/aria-label="Conhecer o serviço: /.test(card), `Card ${i+1}: link sem nome acessível.`);
-  check(/alt=""/.test(image) && /decoding="async"/.test(image), `Card ${i+1}: imagem decorativa não otimizada para acessibilidade.`);
+  // Astro serializa alt vazio como atributo sem valor (<img alt>), equivalente a alt="".
+  check(/\salt(?:="")?(?:\s|>)/.test(image) && /decoding="async"/.test(image), `Card ${i+1}: imagem decorativa não otimizada para acessibilidade.`);
   check(Boolean(src) && /\.(webp|jpg)$/.test(src), `Card ${i+1}: imagem precisa ser WebP ou JPEG pré-otimizado, não PNG.`);
   if (src) {
-    try { optimizedBytes += (await stat(path.join('dist', src.replace(/^\//, '')))).size; }
+    try { optimizedBytes += (await stat(path.join('dist', (avifSmallest ?? src).replace(/^\//, '')))).size; }
     catch { failures.push(`Card ${i+1}: imagem ausente no build: ${src}`); }
   }
   snapshots.push({ dataset: { serviceSearchable: text }, hidden: false, groupIndex: i < 7 ? 0 : i < 9 ? 1 : 2 });

@@ -45,7 +45,9 @@ for (const [index, img] of imgs.entries()) {
 	const widths = [...srcset.matchAll(/(\/_astro\/[^\s,]+\.webp)\s+([0-9]+)w/g)].map(m => m[1]);
 	check(src.startsWith('/_astro/') && src.endsWith('.webp'), `Foto ${index + 1}: principal sem WebP Astro`);
 	check(widths.length >= 2 && img.includes('sizes='), `Foto ${index + 1}: falta srcset responsivo`);
-	check(img.includes('role="presentation"'), `Foto ${index + 1}: papel decorativo ausente`);
+	// A foto é decorativa (role="presentation" + alt vazio) ou informativa (alt descritivo em português).
+	const altText = img.match(/\salt="([^"]*)"/)?.[1] ?? '';
+	check(img.includes('role="presentation"') || altText.trim().length >= 20, `Foto ${index + 1}: alt descritivo ou papel decorativo ausente`);
 	check(/\swidth="[0-9]+"/.test(img) && /\sheight="[0-9]+"/.test(img),
 		`Foto ${index + 1}: dimensões intrínsecas ausentes`);
 	check(index === 0 ? img.includes('loading="eager"') : img.includes('loading="lazy"'),
