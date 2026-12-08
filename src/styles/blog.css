@@ -113,8 +113,8 @@
 .blog-hub .blog-card[hidden], .blog-hub .blog-empty[hidden], .blog-hub .blog-archive__more[hidden] { display: none !important; }
 .blog-hub .blog-card__image { display: block; overflow: hidden; background: var(--blog-soft); }
 .blog-hub .blog-card__image img {
-	display: block; width: 100%; height: 154px; max-height: 154px; aspect-ratio: auto;
-	object-fit: cover; object-position: center; transition: none;
+	display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+	object-fit: cover; transition: none;
 }
 .blog-hub .blog-card__body { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 17px 18px 19px; }
 .blog-hub .blog-card__category {
@@ -178,9 +178,9 @@
 	margin: 0 0 19px; color: var(--text-soft); font-size: 14px; line-height: 1.7;
 }
 .blog-reading .blog-article__image, .blog-legacy .blog-article__image {
-	display: block; width: 100%; height: clamp(210px, 26vw, 320px); max-height: 320px;
+	display: block; width: 100%; height: auto; max-height: 440px;
 	margin: 0 0 28px; border: 1px solid #e6ebe4; border-radius: 7px;
-	object-fit: contain; object-position: center; background: #f3f6f1; box-shadow: none;
+	object-fit: contain; background: #f3f6f1; box-shadow: none;
 }
 .blog-reading .blog-article__toc, .blog-legacy .blog-article__toc {
 	max-width: 720px; margin: 0 0 27px; padding: 20px 24px;
@@ -333,12 +333,11 @@
 	.blog-reading .blog-article-layout, .blog-legacy .blog-article-layout { grid-template-columns: 1fr; }
 	.blog-reading .blog-article-layout > .blog-article, .blog-legacy .blog-article-layout > .blog-article,
 	.blog-reading .blog-article-layout > .blog-sidebar, .blog-legacy .blog-article-layout > .blog-sidebar { grid-column: 1; grid-row: auto; }
-	.blog-reading .blog-article__image, .blog-legacy .blog-article__image { height: 280px; max-height: 280px; }
+	.blog-reading .blog-article__image, .blog-legacy .blog-article__image { max-height: 380px; }
 	.blog-reading .blog-related__grid, .blog-legacy .blog-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
 	.blog-hub .blog-grid { grid-template-columns: 1fr; gap: 14px; }
-	.blog-hub .blog-card__image img { height: 163px; max-height: 163px; }
 	.blog-hub .blog-card__body { padding: 16px 17px; }
 	.blog-hub .blog-archive__heading { align-items: start; flex-direction: column; gap: 8px; }
 	/* Avoid iOS focus auto-zoom in both the archive and individual articles. */
@@ -346,7 +345,7 @@
 	.blog-reading .blog-sidebar__search input,
 	.blog-legacy .blog-sidebar__search input { font-size: 16px; }
 	.blog-hub .blog-hub__intro > p:last-child { font-size: 16px; }
-	.blog-reading .blog-article__image, .blog-legacy .blog-article__image { height: 215px; max-height: 215px; }
+	.blog-reading .blog-article__image, .blog-legacy .blog-article__image { max-height: 320px; }
 	.blog-reading .blog-article__toc, .blog-legacy .blog-article__toc { padding: 18px 17px; }
 	.blog-reading .blog-article__content .content-section p, .blog-legacy .blog-article__content .content-section p,
 	.blog-reading .blog-article__content .content-section li, .blog-legacy .blog-article__content .content-section li {
