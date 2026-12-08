@@ -1,7 +1,11 @@
 ---
 import '../styles/services-catalog.css';
 import PageShell from './PageShell.astro';
+import Foto from './Foto.astro';
 import { serviceIndexGroups } from '../content/services/catalog';
+import { fotoPorCaminho } from '../utils/fotos';
+
+const fotos = new Map(serviceIndexGroups.flatMap((group) => group.services.map((service) => [service.href, fotoPorCaminho(service.href)] as const)));
 ---
 
 <PageShell heading="Serviços">
@@ -31,16 +35,29 @@ import { serviceIndexGroups } from '../content/services/catalog';
             {group.services.map((service, index) => (
               <article class="service-index-card" data-service-card data-service-searchable={[service.title, service.description].join(' ')}>
                 <a class="service-index-card__link" href={service.href} aria-label={`Conhecer o serviço: ${service.title}`}>
-                  <img
-                    class="service-index-card__image"
-                    src={service.image}
-                    alt=""
-                    width="600"
-                    height="800"
-                    loading={group.key === 'sst' && index === 0 ? 'eager' : 'lazy'}
-                    fetchpriority={group.key === 'sst' && index === 0 ? 'high' : 'low'}
-                    decoding="async"
-                  />
+                  {fotos.get(service.href) ? (
+                    <Foto
+                      class="service-index-card__image"
+                      src={fotos.get(service.href)!.src}
+                      focus={fotos.get(service.href)!.focus}
+                      focusMobile={fotos.get(service.href)!.focusMobile}
+                      widths={[480, 640, 800]}
+                      sizes="(max-width: 576px) calc(100vw - 32px), (max-width: 1024px) 48vw, 32vw"
+                      loading={group.key === 'sst' && index === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={group.key === 'sst' && index === 0 ? 'high' : 'low'}
+                    />
+                  ) : (
+                    <img
+                      class="service-index-card__image"
+                      src={service.image}
+                      alt=""
+                      width="540"
+                      height="405"
+                      loading="lazy"
+                      fetchpriority="low"
+                      decoding="async"
+                    />
+                  )}
                   <span class="service-index-card__overlay" aria-hidden="true"></span>
                   <div class="service-index-card__content">
                     <h3 class="service-index-card__title">{service.title}</h3>

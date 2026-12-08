@@ -243,9 +243,10 @@ button { cursor: pointer; }
 .values-grid section { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 .values-grid h2 { margin-top: 0; font-size: var(--type-h2); }
 
-.content-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-bottom: .5rem; }
-.content-gallery a { overflow: hidden; border-radius: var(--radius); }
-.content-gallery img { width: 100%; aspect-ratio: 1.4; object-fit: cover; transition: transform .3s ease; }
+.content-gallery { display: flex; gap: .9rem; margin-bottom: .5rem; }
+/* Cada foto ocupa largura proporcional à sua proporção: todas ficam na mesma altura, sem cortes. */
+.content-gallery a { display: block; flex: calc(var(--ar, 1.5) * 1000) 1 0; min-width: 0; overflow: hidden; border-radius: var(--radius); }
+.content-gallery img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
 .content-gallery a:hover img { transform: scale(1.025); }
 .gallery-note, .blog-article__meta { color: var(--muted); font-size: .875rem; font-style: normal; }
 .page-cta { margin-top: 3rem; }
@@ -405,7 +406,7 @@ button { cursor: pointer; }
 	.portfolio__grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto; min-height: 0; }
 	.portfolio__item, .portfolio__item--1, .portfolio__item--2, .portfolio__item--3, .portfolio__item--4, .portfolio__item--5, .portfolio__item--6, .portfolio__item--7 { grid-area: auto; height: 220px; }
 	.differentials__grid { grid-template-columns: 1fr; }
-	.institutional-intro, .values-grid, .content-gallery, .institutional-gallery, .link-index-grid { grid-template-columns: 1fr 1fr; }
+	.institutional-intro, .values-grid, .institutional-gallery, .link-index-grid { grid-template-columns: 1fr 1fr; }
 	.blog-index-layout, .blog-article-layout { grid-template-columns: 1fr; }
 	.blog-sidebar { position: static; }
 	.blog-grid { grid-template-columns: 1fr 1fr; }
@@ -435,7 +436,10 @@ button { cursor: pointer; }
 	.portfolio__item, .portfolio__item--1, .portfolio__item--2, .portfolio__item--3, .portfolio__item--4, .portfolio__item--5, .portfolio__item--6, .portfolio__item--7 { height: 240px; }
 	.highlights__grid { grid-template-columns: 1fr; }
 	.page-title { margin-bottom: 2.5rem; font-size: var(--type-h1); }
-	.institutional-intro, .values-grid, .content-gallery, .institutional-gallery, .link-index-grid { grid-template-columns: 1fr; }
+	.institutional-intro, .values-grid, .institutional-gallery, .link-index-grid { grid-template-columns: 1fr; }
+	.content-gallery { flex-wrap: wrap; }
+	.content-gallery a:first-child { flex: 1 1 100%; }
+	.content-gallery a:not(:first-child) { flex: calc(var(--ar, 1.5) * 1000) 1 40%; }
 	.institutional-gallery img:first-child { grid-column: auto; }
 	.institutional-intro__image img { height: 300px; }
 	.service-index-toolbar { align-items: stretch; flex-direction: column; gap: 1rem; }
@@ -1388,6 +1392,9 @@ h3 { font-size: var(--type-h3); font-weight: var(--font-weight-emphasis); letter
 	background: var(--surface);
 	box-shadow: var(--wp-shadow);
 }
+/* Foto na página de detalhe do serviço: mantém a proporção original, sem cortes. */
+.service-detail-wp__image picture { display: block; }
+.service-detail-wp__image picture > img.foto { width: auto; max-width: 100%; height: auto; max-height: 560px; }
 .service-detail-wp__content .content-section:first-child h2 { margin-top: 0; }
 .page-cta { margin-top: 24px; }
 

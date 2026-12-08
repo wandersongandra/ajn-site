@@ -1,0 +1,69 @@
+{
+	"vistoria-canteiro": {
+		"src": "sst/vistoria-canteiro.webp",
+		"alt": "Dois profissionais de capacete e uniforme com faixas refletivas durante vistoria em canteiro de obras",
+		"focus": "50% 22%",
+		"focusMobile": "50% 20%"
+	},
+	"conversa-prevencao-campo": {
+		"src": "sst/conversa-prevencao-campo.webp",
+		"alt": "Trabalhadores reunidos em conversa de prevenção em área de obra",
+		"focus": "50% 38%",
+		"focusMobile": "55% 38%"
+	},
+	"equipe-ajn-telhado": {
+		"src": "institucional/equipe-ajn-telhado.webp",
+		"alt": "Dois integrantes da equipe AJN, um de capacete, em visita técnica em cobertura com prédios ao fundo",
+		"focus": "50% 30%",
+		"focusMobile": "45% 30%"
+	},
+	"equipe-obra-epi": {
+		"src": "institucional/equipe-obra-epi.webp",
+		"alt": "Equipe de obra em grupo, com capacetes, coletes e uniformes de proteção",
+		"focus": "50% 38%",
+		"focusMobile": "40% 38%"
+	},
+	"profissional-conferindo-documentos": {
+		"src": "institucional/profissional-conferindo-documentos.webp",
+		"alt": "Profissional uniformizado lendo documentos técnicos em pé, em sala de reunião",
+		"focus": "50% 38%",
+		"focusMobile": "50% 38%"
+	},
+	"equipe-epi-area-escavada": {
+		"src": "sst/equipe-epi-area-escavada.webp",
+		"alt": "Dois trabalhadores uniformizados, com faixas refletivas, em área de escavação para avaliação técnica",
+		"focus": "50% 58%",
+		"focusMobile": "50% 58%"
+	},
+	"escavadora-canteiro": {
+		"src": "obras/escavadora-canteiro.webp",
+		"alt": "Escavadeira em canteiro de obras, em terreno de terra vermelha sob céu azul",
+		"focus": "50% 62%",
+		"focusMobile": "50% 62%"
+	},
+	"residuos-canteiro": {
+		"src": "meio-ambiente/residuos-canteiro.webp",
+		"alt": "Coletores seletivos de resíduos nas cores azul, vermelha, amarela e preta, encostados em tapume de obra",
+		"focus": "50% 70%",
+		"focusMobile": "50% 70%"
+	},
+	"formas-e-fundacao": {
+		"src": "obras/formas-e-fundacao.webp",
+		"alt": "Formas e estrutura de fundação em obra, em talude de terra",
+		"focus": "50% 60%",
+		"focusMobile": "50% 60%"
+	},
+	"hidrante-industrial": {
+		"src": "incendio/hidrante-industrial.webp",
+		"crop": { "left": 0, "top": 0, "width": 0.6, "height": 1 },
+		"alt": "Caixa de hidrante e extintor de incêndio em galpão industrial com estantes",
+		"focus": "50% 72%",
+		"focusMobile": "50% 72%"
+	},
+	"turma-em-sala-hemarcon": {
+		"src": "treinamento/turma-em-sala-hemarcon.webp",
+		"alt": "Turma reunida em sala de treinamento acompanhando a instrução",
+		"focus": "50% 64%",
+		"focusMobile": "50% 64%"
+	}
+}
