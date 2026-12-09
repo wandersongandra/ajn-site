@@ -10,7 +10,7 @@ export const blogNr10DocumentacaoCapacitacaoETransicao = {
   pubDate: '2026-10-09',
   author: 'AJN Consultoria e Engenharia',
   topic: 'Normas regulamentadoras',
-  image: { src: image, alt: 'Serviço em infraestrutura de rede elétrica com equipamento de elevação' },
+  image: { src: image, alt: 'Profissional em cesto aéreo ao lado de um poste de rede elétrica' },
   categories: ['Normas regulamentadoras'],
   tags: ['NR-10', 'risco elétrico', 'capacitação', 'documentação'],
   gallery: [],

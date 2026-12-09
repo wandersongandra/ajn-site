@@ -3,11 +3,11 @@ import type { MarketingContent } from '../types';
 export const projetoSegurancaIncendioPanico = {
 	slug: 'projeto-seguranca-incendio-panico',
 	path: '/projeto-seguranca-incendio-panico',
-	title: 'Projeto de Segurança Contra Incêndio e Pânico (PSCIP) | AJN',
-	description: 'Elaboração de PSCIP (Projeto de Segurança Contra Incêndio e Pânico) em Belo Horizonte e MG: aprovação no INFOSCIP/CBMMG e regularização para AVCB.',
-	heading: 'Projeto de Segurança Contra Incêndio e Pânico (PSCIP)',
+	title: 'Projeto de Segurança Contra Incêndio e Pânico | AJN',
+	description: 'Elaboração de projeto de segurança contra incêndio e pânico com dimensionamento de saídas de emergência, compartimentação e equipamentos.',
+	heading: 'Projeto de Segurança Contra Incêndio e Pânico',
 	images: [
-		{ src: '/images/content/marketing/projeto-seguranca-incendio-panico/projeto-seguranca-incendio-panico-01.webp', alt: 'Elaboração de PSCIP Projeto de Segurança Contra Incêndio e Pânico' },
+		{ src: '/images/content/marketing/projeto-seguranca-incendio-panico/projeto-seguranca-incendio-panico-01.webp', alt: 'Projeto de segurança contra incêndio e pânico' },
 		{ src: '/images/content/marketing/projeto-seguranca-incendio-panico/projeto-seguranca-incendio-panico-02.webp', alt: 'Vistoria técnica de rotas de fuga e hidrantes' },
 		{ src: '/images/content/marketing/projeto-seguranca-incendio-panico/projeto-seguranca-incendio-panico-03.webp', alt: 'Dimensionamento de medidas preventivas conforme CBMMG' },
 		{ src: '/images/content/marketing/projeto-seguranca-incendio-panico/projeto-seguranca-incendio-panico-04.webp', alt: 'Inspeção de sistemas de alarme e iluminação de emergência' },
@@ -18,29 +18,35 @@ export const projetoSegurancaIncendioPanico = {
 		{
 			heading: 'O que é o PSCIP exigido pelo Corpo de Bombeiros em MG',
 			paragraphs: [
-				'Em Minas Gerais, a nomenclatura oficial adotada pelo Corpo de Bombeiros Militar (CBMMG) para o projeto preventivo de edificações é PSCIP (Projeto de Segurança Contra Incêndio e Pânico). Esse conjunto de plantas, memoriais e documentos de responsabilidade técnica comprova que o imóvel atende aos parâmetros estaduais de proteção à vida e ao patrimônio.',
-				'A AJN Consultoria e Engenharia elabora e tramita o PSCIP para indústrias, galpões, comércios, condomínios, escolas, clínicas e prédios corporativos em Belo Horizonte e em todo o estado.',
+				'Em Minas Gerais, PSCIP significa Processo de Segurança Contra Incêndio e Pânico. O projeto técnico não é o processo: plantas, memoriais e documentos de responsabilidade técnica podem compor o PSCIP, conforme o enquadramento e as exigências aplicáveis ao imóvel.',
+				'A AJN Consultoria e Engenharia elabora projetos e presta apoio técnico na tramitação para indústrias, galpões, comércios, condomínios, escolas, clínicas e prédios corporativos em Belo Horizonte e Minas Gerais.',
 			],
 		},
 		{
-			heading: 'Modalidades de PSCIP conforme o porte da edificação',
+			heading: 'Enquadramento do PSCIP conforme as características do imóvel',
 			paragraphs: [
-				'O enquadramento técnico define qual rito o processo seguirá junto ao CBMMG:',
+				{
+					segments: [
+						'A ocupação, a área, a altura e o risco de incêndio influenciam o enquadramento. Consulte as ',
+						{ text: 'Instruções Técnicas 01 e 03 do CBMMG', href: 'https://www.bombeiros.mg.gov.br/normastecnicas' },
+						' para identificar a modalidade, os documentos e as etapas exigidas.',
+					],
+				},
 			],
 			lists: [
 				{
 					items: [
-						'Projeto Técnico Simplificado (PTS): aplicável a edificações com área e altura reduzidas e menor carga de incêndio, permitindo trâmite mais célere com dimensionamento das medidas essenciais in loco;',
-						'Projeto Técnico (PT): exigido para edificações com área superior a 930 m², altura acima de 12 metros, locais de reunião de público ou alto risco industrial, demandando análise prévia das plantas e memoriais de cálculo no sistema INFOSCIP antes da vistoria;',
-						'Modificação ou Atualização de PSCIP: indicada quando o imóvel já possui projeto aprovado, mas sofreu acréscimo de área, mudança de layout interno, troca de ocupação ou atualização para a norma vigente.',
+						'Projeto Técnico Simplificado (PTS): modalidade aplicável quando o imóvel se enquadra nos critérios da Instrução Técnica 01; só a metragem não define o procedimento.',
+						'Projeto Técnico (PT): modalidade que envolve a análise da documentação de projeto pelo CBMMG, de acordo com as exigências aplicáveis.',
+						'Imóvel com processo anterior: mudanças de área, layout ou ocupação devem ser avaliadas para identificar se exigem alteração do processo ou das medidas de segurança.',
 					],
 				},
 			],
 		},
 		{
-			heading: 'Acompanhamento técnico até a liberação do AVCB',
+			heading: 'Apoio técnico para análise e vistoria',
 			paragraphs: [
-				'Nossa equipe assume desde o levantamento arquitetônico (quando o imóvel não possui plantas em CAD/BIM) até a aprovação no INFOSCIP e a orientação técnica para a vistoria final do AVCB.',
+				'Conforme o escopo contratado, a AJN pode realizar o levantamento, elaborar o projeto, apoiar o protocolo e orientar a preparação para a vistoria. A análise do processo e a emissão do AVCB cabem ao CBMMG e dependem do atendimento aos requisitos aplicáveis.',
 				{
 					segments: [
 						'Saiba mais em nossa página do serviço de ',

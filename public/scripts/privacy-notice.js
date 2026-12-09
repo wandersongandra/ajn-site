@@ -67,6 +67,7 @@
     chosen = enabled;
     persist(enabled);
     notice.hidden = true;
+    notice.removeAttribute?.('data-privacy-expanded');
     options.hidden = true;
     save.hidden = true;
     accept.hidden = false;
@@ -96,6 +97,7 @@
     if (main && typeof main.focus === 'function') main.focus();
   }
   function openPreferences(trigger) {
+    notice.setAttribute?.('data-privacy-expanded', '');
     if (trigger && typeof trigger.focus === 'function') returnFocus = trigger;
     notice.hidden = false;
     options.hidden = false;
@@ -111,13 +113,14 @@
     save.hidden = true;
     accept.hidden = false;
     if (hasStoredChoice) notice.hidden = true;
+    notice.removeAttribute?.('data-privacy-expanded');
     preferencesOpen = false;
     focusReturnTarget({ allowInsideNotice: !hasStoredChoice });
   }
   function focusInitialControl() {
     const active = document.activeElement;
     if (active && active !== document.body && active !== document.documentElement) return;
-    reject?.focus();
+    reject?.focus({ preventScroll: true });
   }
   const stored = getChoice();
   if (stored === null) {

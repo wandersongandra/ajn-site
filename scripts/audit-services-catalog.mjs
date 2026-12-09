@@ -51,7 +51,10 @@ for (const [i, card] of cards.entries()) {
   seenLinks.add(link);
   check(/<h3\b/.test(card), `Card ${i+1}: H3 semântico ausente.`);
   check(/<p\b/.test(card), `Card ${i+1}: descrição ausente.`);
-  check(/aria-label="Conhecer o serviço: /.test(card), `Card ${i+1}: link sem nome acessível.`);
+  const heading = card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1] ?? '';
+  const anchor = card.match(/<a\b[^>]*class="service-index-card__link"[^>]*>/)?.[0] ?? '';
+  check(Boolean(heading) && Boolean(anchor) && !/\saria-label(?:ledby)?=/.test(anchor) && card.includes('Ver detalhes'),
+    `Card ${i+1}: o nome nativo do link deve incluir o título e a ação, sem substituir o texto visível.`);
   // Astro serializa alt vazio como atributo sem valor (<img alt>), equivalente a alt="".
   check(/\salt(?:="")?(?:\s|>)/.test(image) && /decoding="async"/.test(image), `Card ${i+1}: imagem decorativa não otimizada para acessibilidade.`);
   check(Boolean(src) && /\.(webp|jpg)$/.test(src), `Card ${i+1}: imagem precisa ser WebP ou JPEG pré-otimizado, não PNG.`);

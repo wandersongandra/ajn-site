@@ -7,9 +7,9 @@ export const consultoriaDaQualidade = {
 	description: 'Consultoria da qualidade para obras e operações em BH e MG: Fichas de Verificação de Serviço (FVS), Plano da Qualidade, não conformidades e comissionamento.',
 	heading: 'Consultoria da Qualidade e Controle Técnico de Campo',
 	images: [
-		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-01.webp', alt: 'Consultoria da qualidade e inspeção técnica em campo' },
-		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-02.webp', alt: 'Verificação de serviços e controle documental de qualidade' },
-		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-03.webp', alt: 'Acompanhamento de padrões construtivos e operacionais' },
+		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-01.webp', alt: 'Ilustração com símbolos de verificação, equipe e parceria' },
+		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-02.webp', alt: 'Ilustração de profissionais de capacete ao lado de uma lista de verificação e peças de obra' },
+		{ src: '/images/content/marketing/consultoria-da-qualidade/consultoria-da-qualidade-03.webp', alt: 'Ciclo ilustrado de melhoria: automatizar atividades de SST, auditar em campo, gerar relatórios e feedback, e analisar o desempenho' },
 	],
 	sections: [
 		{

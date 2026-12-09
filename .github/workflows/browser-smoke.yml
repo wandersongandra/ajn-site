@@ -14,6 +14,7 @@ on:
       - 'scripts/browser-performance-budget.mjs'
       - 'scripts/browser-accessibility.mjs'
       - 'scripts/browser-route-matrix.mjs'
+      - 'scripts/browser-audit-fixes.mjs'
       - 'astro.config.mjs'
       - 'package.json'
       - 'package-lock.json'
@@ -89,6 +90,9 @@ jobs:
 
       - name: Browser acceptance matrix — every generated route at mobile and desktop
         run: node scripts/browser-route-matrix.mjs
+
+      - name: Browser regression — December visual audit
+        run: node scripts/browser-audit-fixes.mjs
 
       - name: Upload screenshot evidence
         if: always()
