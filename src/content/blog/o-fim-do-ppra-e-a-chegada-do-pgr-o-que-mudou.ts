@@ -25,7 +25,8 @@ export const blogOFimDoPpraEAChegadaDoPgrOQueMudou = {
     "heading": "O que um PGR deve conter?",
     "paragraphs": [
       "O PGR precisa ter, no mínimo, o inventário de riscos ocupacionais e o plano de ação. O inventário registra perigos, grupos expostos, avaliação e classificação dos riscos; o plano organiza medidas, acompanhamento e prioridades. Uma pasta com documentos prontos e sem relação com a operação da empresa não substitui esse trabalho.",
-      "A organização deve reavaliar riscos diante de mudanças de processos, equipamentos, ambientes, incidentes e outras condições previstas na norma. Cabe à empresa garantir a implementação das medidas, não somente a contratação de um documento."
+      "A organização deve reavaliar riscos diante de mudanças de processos, equipamentos, ambientes, incidentes e outras condições previstas na norma. Cabe à empresa garantir a implementação das medidas, não somente a contratação de um documento.",
+      { segments: ['Se a empresa precisa preparar ou revisar o programa, confira o que informar para ', { text: 'pedir um orçamento de PGR', href: '/orcamento-pgr/' }, '.'] }
     ]
   },
   {

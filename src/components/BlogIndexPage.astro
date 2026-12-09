@@ -1,6 +1,6 @@
 ---
 import '../styles/blog.css';
-import { Image } from 'astro:assets';
+import Foto from './Foto.astro';
 import PageShell from './PageShell.astro';
 import BlogSidebar from './BlogSidebar.astro';
 import { blogPosts } from '../content/blog/catalog';
@@ -46,7 +46,7 @@ const formatDate = (date: Date) => date.toLocaleDateString('pt-BR', {
 					{blogPosts.map((post) => (
 						<article class="blog-card" data-blog-card data-blog-searchable={[post.title, post.description, post.topic, ...post.tags].join(' ')} data-blog-category={post.topic}>
 							<a class="blog-card__image" href={post.href} aria-label={'Ler: ' + post.title}>
-								<Image src={post.image} alt={post.alt} width={640} widths={[320, 480, 640, 800]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 45vw, 380px" format="webp" loading="lazy" decoding="async" />
+								<Foto src={post.image} alt={post.alt} focus="50% 30%" widths={[320, 480, 640, 800]} sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 1100px) 45vw, 380px" />
 							</a>
 							<div class="blog-card__body">
 								<p class="blog-card__category">{post.topic}</p>

@@ -1,0 +1,9 @@
+/* Pontos focais das fotos (ver src/data/fotos.json): evita cortar rostos e assuntos. */
+.foto { object-position: var(--foco, 50% 50%); }
+@media (max-width: 576px) {
+	.foto { object-position: var(--foco-m, var(--foco, 50% 50%)); }
+}
+
+/* Dentro de molduras com altura própria, o <picture> não deve criar uma caixa extra. */
+.about-page__hero-media picture,
+.about-page__principles-media picture { display: contents; }

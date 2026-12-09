@@ -9,11 +9,19 @@
 | `/elaboracao-pgr-pcmso/` | Cotação dos dois programas em conjunto. |
 | `/emissao-ltcat/` | Escopo de emissão, responsabilidade e finalidade previdenciária. |
 | `/orcamento-ltcat/` | Fatores de preço e checklist para comparar propostas. |
+| `/ltcat-orcamento/` | Checklist informativo para reunir dados antes de pedir orçamento. |
+| `/orcamento-pgr/` | Proposta para PGR; recebe links do serviço de elaboração e do guia sobre a transição do PPRA. |
 | `/servicos/pcmso-e-asos/` | Gestão para empresas e limites entre atribuições médicas e apoio administrativo. |
 | `/orcamento-pcmso/` | Cotação de PCMSO para empresas. |
 | `/medicoes-ambientais-ocupacionais/` | Escopo por agente, etapas de campo e orçamento de medições. |
 
 Não consolidar URLs do legado apenas pelo título ou pela semelhança do tema. Se duas URLs receberem impressões para a mesma consulta, revisar se atendem a mesma necessidade e avaliar a estabilidade do padrão antes de propor consolidação.
+
+## Prioridade e evidência desta rodada
+
+- No build de produção de referência, apenas 4 páginas no sitemap tinham link no conteúdo para orçamento de PGR, e 5 para orçamento de LTCAT. Esses números são contagens de links internos por página de origem, não dados de impressões nem de posição.
+- Guias que já explicam necessidade, escopo ou preço agora encaminham o leitor à página correspondente de contratação. A oferta de PPCIP e regularização mantém URL e intenção distintas; ambos continuam no sitemap.
+- Nenhuma URL foi removida, consolidada ou desindexada. O título novo diferencia elaboração/revisão de PGR da consulta de preço. Não foi possível extrair consultas, cliques ou posições recentes: OpenGSC exige sessão autenticada e o conector alternativo não tem assinatura ativa.
 
 ## Como medir
 

@@ -113,7 +113,6 @@
 }
 .about-page__hero-media img {
 	aspect-ratio: 5 / 4;
-	object-position: center;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	.about-page__hero-media:hover img,
@@ -199,7 +198,6 @@
 }
 .about-page__principles-media img {
 	aspect-ratio: 4 / 5;
-	object-position: center;
 }
 .about-page__principles-copy .about-page__section-heading { margin-bottom: 22px; }
 .about-page__principles-list { display: grid; }

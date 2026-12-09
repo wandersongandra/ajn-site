@@ -56,7 +56,9 @@ export const elaboracaoPgr = {
       paragraphs: [
         'Informe a cidade e o número de unidades, o ramo da empresa, as funções, os turnos, o número aproximado de trabalhadores e o prazo desejado. Se já houver PGR, diga quando foi revisto e o que mudou na operação.',
         { segments: [
-          'Para dar início, ',
+          'Veja quais informações ajudam a ',
+          { text: 'pedir orçamento para elaborar ou revisar o PGR', href: '/orcamento-pgr/' },
+          '. Para esclarecer outra dúvida, ',
           { text: 'entre em contato com a AJN', href: '/contato/' },
           '.',
         ] },

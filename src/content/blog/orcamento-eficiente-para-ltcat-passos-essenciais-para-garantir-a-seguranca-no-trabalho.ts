@@ -25,7 +25,8 @@ export const blogOrcamentoEficienteParaLtcatPassosEssenciaisParaGarantirASeguran
     "heading": "Informações que ajudam a pedir uma proposta",
     "paragraphs": [
       "Envie uma descrição dos processos e atividades, funções existentes, número aproximado de trabalhadores por grupo de exposição, turnos, endereços e mudanças recentes nas instalações. Informe quais documentos ambientais já estão disponíveis e se a operação exige condições específicas de acesso ou segurança.",
-      "A proposta deve esclarecer o escopo do levantamento, medições eventualmente previstas, critérios técnicos, responsabilidades, prazo de entrega e condições para atualização após alterações relevantes."
+      "A proposta deve esclarecer o escopo do levantamento, medições eventualmente previstas, critérios técnicos, responsabilidades, prazo de entrega e condições para atualização após alterações relevantes.",
+      { segments: ['Já reuniu essas informações? Veja como ', { text: 'pedir uma proposta de LTCAT à AJN', href: '/orcamento-ltcat/' }, '.'] }
     ]
   },
   {

@@ -55,7 +55,7 @@ for (const filepath of htmlFiles) {
 		}
 	}
 	if (filepath.includes(`${path.sep}servicos${path.sep}`) && html.includes('service-detail-wp__image')) {
-		const heroImage = html.match(/<div class="service-detail-wp__image">\s*<img\b[^>]*>/i)?.[0] ?? '';
+		const heroImage = html.match(/<div class="service-detail-wp__image">\s*(?:<picture\b[^>]*>\s*(?:<source\b[^>]*>\s*)*)?<img\b[^>]*>/i)?.[0] ?? '';
 		check(/fetchpriority="high"/.test(heroImage) && /loading="eager"/.test(heroImage) &&
 			/decoding="async"/.test(heroImage), `${filepath}: imagem crítica sem prioridades explícitas.`);
 	}

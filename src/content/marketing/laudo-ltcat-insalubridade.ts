@@ -7,9 +7,9 @@ export const laudoLtcatInsalubridade = {
   description: 'LTCAT e laudo de insalubridade têm finalidades diferentes. Entenda a base previdenciária, os critérios da NR-15 e quando avaliar cada documento.',
   heading: 'LTCAT e laudo de insalubridade: diferenças',
   images: [
-    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-01.webp', alt: 'Avaliação técnica de condições ambientais de trabalho' },
-    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-02.webp', alt: 'Análise de riscos e exposição ocupacional' },
-    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-03.webp', alt: 'Documentação de segurança e saúde do trabalho' },
+    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-01.webp', alt: 'Profissionais de capacete e uniforme refletivo observam as condições de um canteiro de obras' },
+    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-02.webp', alt: 'Ilustração de profissionais com capacete e colete em galpão, com a sigla LTCAT' },
+    { src: '/images/content/marketing/laudo-ltcat-insalubridade/laudo-ltcat-insalubridade-03.webp', alt: 'Infográfico com as siglas PGR, PCMSO e LTCAT acima do logotipo do eSocial' },
   ],
   sections: [
     {

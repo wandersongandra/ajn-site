@@ -1,10 +1,12 @@
 ---
 import ContentSections from './ContentSections.astro';
+import Foto from './Foto.astro';
 import PageShell from './PageShell.astro';
 import { getSstQuote } from '../utils/sst-quote';
 import type { ServiceContent } from '../content/types';
 import { getRelatedClusterLinks, normalizeKeywordTerms } from '../utils/seo';
 import { absoluteSiteUrl, serializeJsonLd, siteOrigin } from '../utils/site';
+import { fotoPorCaminho } from '../utils/fotos';
 
 interface Props {
 	page: ServiceContent;
@@ -13,6 +15,7 @@ interface Props {
 const { page } = Astro.props;
 const quote = getSstQuote(page.path);
 const clusterLinks = getRelatedClusterLinks(page.path);
+const fotoServico = fotoPorCaminho(page.path);
 const relatedTechnicalReading: Record<string, readonly { href: string; label: string }[]> = {
 	'/servicos/assessoria-e-consultoria-em-saude-ocupacional': [
 		{ href: '/blog/laudo-de-gerenciamento-de-riscos-essencial-para-garantir-a-seguranca-no-ambiente-de-trabalho/', label: 'PGR e gerenciamento de riscos ocupacionais' },
@@ -89,9 +92,23 @@ const sections = page.sections.map((section, index) => index === 0 && section.he
 ---
 
 <PageShell heading={page.heading}>
+	<p class="service-early-cta"><a class="button" href="/contato/">Solicitar orçamento</a></p>
 	<div class="service-detail-wp">
 		<div class="service-detail-wp__image">
-			<img src={page.image} alt={page.imageAlt} width={page.imageWidth} height={page.imageHeight} loading="eager" fetchpriority="high" decoding="async" />
+			{fotoServico ? (
+				<Foto
+					src={fotoServico.src}
+					alt={fotoServico.alt}
+					focus={fotoServico.focus}
+					focusMobile={fotoServico.focusMobile}
+					widths={[480, 640, 825, 1100]}
+					sizes="(max-width: 900px) calc(100vw - 32px), 46vw"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			) : (
+				<img src={page.image} alt={page.imageAlt} width={page.imageWidth} height={page.imageHeight} loading="eager" fetchpriority="high" decoding="async" />
+			)}
 		</div>
 		<div class="service-detail-wp__content">
 			<ContentSections sections={sections} formatHeading={normalizeKeywordTerms} />

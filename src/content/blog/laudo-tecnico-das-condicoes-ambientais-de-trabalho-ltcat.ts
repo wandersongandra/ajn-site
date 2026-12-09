@@ -1,19 +1,10 @@
 import type { BlogContentData } from '../types';
-import image0 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-1dd6d711c9.jpg';
-import image1 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-5c656d3809.jpg';
-import image2 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-9aa82d0ea2.jpg';
-import image3 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-566759720f.jpg';
-import image4 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-da498c60ef.jpg';
-import image5 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-f8630422f2.jpg';
-import image6 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-cf7eed1251.jpg';
-import image7 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-bb28a97311.jpg';
-import image8 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-a1f09c1f90.jpg';
-import image9 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-e4eff31c76.jpg';
-import image10 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-e8de241dc8.jpg';
-import image11 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-ae589c2203.jpg';
-import image12 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-d214ec4317.jpg';
-import image13 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-644cafb9a7.jpg';
-import image14 from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-747301de81.jpg';
+import cover from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-1dd6d711c9.jpg';
+import concreteWork from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-9aa82d0ea2.jpg';
+import carriedEquipment from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-f8630422f2.jpg';
+import markedArea from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-a1f09c1f90.jpg';
+import fieldPpe from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-ae589c2203.jpg';
+import equipmentAtGround from '../../assets/blog/blog-laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat-644cafb9a7.jpg';
 
 export const blogLaudoTecnicoDasCondicoesAmbientaisDeTrabalhoLtcat = {
 	 slug: "laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat", path: "/blog/laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat",
@@ -23,16 +14,23 @@ export const blogLaudoTecnicoDasCondicoesAmbientaisDeTrabalhoLtcat = {
 	 pubDate: "2025-04-15",
 	updatedAt: "2026-10-07",
 	 author: "Admin",
-	 image: { src: image0, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" },
+	 image: { src: cover, alt: "Dois profissionais com capacete e roupa de proteção conversam em um canteiro" },
 	 categories: ['Blog'],
 	 tags: ["LTCAT","agentes nocivos","previdência"],
-	 gallery: [{ src: image1, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image0, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image2, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image3, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image4, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image5, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image6, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image7, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image8, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image9, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image10, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image11, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image12, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image13, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }, { src: image14, alt: "Laudo Técnico das Condições Ambientais de Trabalho (LTCAT)" }],
+	 gallery: [
+		{ src: concreteWork, alt: "Trabalhador com proteção facial usa uma ferramenta sobre concreto quebrado" },
+		{ src: carriedEquipment, alt: "Trabalhador agachado junto a uma parede carrega equipamento ligado por um tubo" },
+		{ src: markedArea, alt: "Cones delimitam a área de trabalho próxima a um veículo" },
+		{ src: fieldPpe, alt: "Trabalhador usa viseira e avental de proteção em área externa" },
+		{ src: equipmentAtGround, alt: "Trabalhador agachado manuseia equipamento ao lado de uma abertura no piso" },
+	 ],
 	 sections: [
   {
     "heading": "Para que serve o LTCAT",
     "paragraphs": [
       "O Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) é um documento de finalidade previdenciária. Ele fundamenta a análise de exposição a agentes nocivos relevante para o reconhecimento de tempo especial, conforme o art. 58 da Lei nº 8.213/1991. Não é sinônimo de PGR, PCMSO, laudo de insalubridade ou laudo de periculosidade.",
-      "A elaboração deve refletir ambientes, atividades, agentes e condições reais de exposição. Informações sobre medidas de proteção e sua efetividade precisam ter base técnica documentada."
+      "A elaboração deve refletir ambientes, atividades, agentes e condições reais de exposição. Informações sobre medidas de proteção e sua efetividade precisam ter base técnica documentada.",
+      { segments: ['Se sua empresa precisa elaborar ou revisar o laudo, veja as ', { text: 'etapas de emissão do LTCAT', href: '/emissao-ltcat/' }, '.'] }
     ]
   },
   {

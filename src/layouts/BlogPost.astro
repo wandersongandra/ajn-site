@@ -1,6 +1,7 @@
 ---
 import '../styles/blog.css';
 import { Image } from 'astro:assets';
+import Foto from '../components/Foto.astro';
 import ContentSections from '../components/ContentSections.astro';
 import BlogSidebar from '../components/BlogSidebar.astro';
 import { blogPosts, getRelatedBlogPosts } from '../content/blog/catalog';
@@ -147,16 +148,13 @@ const galleryRemaining = galleryImages.slice(3);
 					</p>
 				</header>
 
-				<Image
+				<Foto
 					class="blog-article__image"
 					src={post.image.src}
 					alt={post.image.alt}
-					width={880}
 					widths={[480, 720, 880, 1100]}
 					sizes="(max-width: 800px) calc(100vw - 32px), (max-width: 1100px) 70vw, 760px"
-					format="webp"
 					loading="eager"
-					decoding="async"
 					fetchpriority="high"
 				/>
 				{post.image.alt.startsWith("Imagem ilustrativa digital") && <p class="blog-article__illustration-note">Imagem ilustrativa criada digitalmente, não representa serviço realizado ou equipamento específico da AJN.</p>}

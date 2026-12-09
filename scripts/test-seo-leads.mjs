@@ -19,6 +19,11 @@ const paths = {
 	pgrPcmsoQuote: 'dist/elaboracao-pgr-pcmso/index.html',
 	ltcat: 'dist/emissao-ltcat/index.html',
 	ltcatQuote: 'dist/orcamento-ltcat/index.html',
+	pgrQuote: 'dist/orcamento-pgr/index.html',
+	ltcatArticle: 'dist/blog/laudo-tecnico-das-condicoes-ambientais-de-trabalho-ltcat/index.html',
+	ltcatQuoteArticle: 'dist/blog/orcamento-eficiente-para-ltcat-passos-essenciais-para-garantir-a-seguranca-no-trabalho/index.html',
+	pgrArticle: 'dist/blog/o-fim-do-ppra-e-a-chegada-do-pgr-o-que-mudou/index.html',
+	pgrPcmsoArticle: 'dist/blog/elaboracao-de-pgr-e-pcmso-conformidade-e-seguranca-no-trabalho/index.html',
 };
 
 const pages = Object.fromEntries(await Promise.all(Object.entries(paths).map(async ([key, file]) => [key, await readFile(file, 'utf8')])));
@@ -140,4 +145,21 @@ test('PGR, PCMSO e LTCAT separam a intenção da página e mantêm os destinos c
 	assert.match(pages.ltcat, /não garante aposentadoria especial/);
 	assert.match(pages.pcmsoService, /O ASO é emitido pelo médico que realiza o exame/);
 	assert.match(pages.pcmsoService, /Não envie exames, prontuários ou dados de saúde/);
+});
+
+test('guias técnicos encaminham para a página comercial certa no corpo do conteúdo', () => {
+	const links = [
+		['ltcatArticle', 'ltcat', '/emissao-ltcat/', 'etapas de emissão do LTCAT'],
+		['ltcatQuoteArticle', 'ltcatQuote', '/orcamento-ltcat/', 'pedir uma proposta de LTCAT à AJN'],
+		['pgrArticle', 'pgrQuote', '/orcamento-pgr/', 'pedir um orçamento de PGR'],
+		['pgrPcmsoArticle', 'pgrPcmsoQuote', '/elaboracao-pgr-pcmso/', 'elaboração conjunta de PGR e PCMSO'],
+		['pgr', 'pgrQuote', '/orcamento-pgr/', 'pedir orçamento para elaborar ou revisar o PGR'],
+	];
+	for (const [source, destination, route, anchor] of links) {
+		const main = pages[source].match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+		assert.ok(main.includes(`href="${route}">${anchor}</a>`), source + ': link contextual ausente');
+		assert.ok(pages[destination].includes(`rel="canonical" href="https://ajnengenharia.com.br${route}"`));
+	}
+	assert.match(title(pages.pgr), /Elaboração e revisão de PGR em Belo Horizonte/);
+	assert.match(metaDescription(pages.ltcat), /LTCAT para empresas em Belo Horizonte/);
 });

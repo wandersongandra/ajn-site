@@ -41,7 +41,10 @@ for (const [index, card] of cards.entries()) {
 		check(!hrefs.has(link), `Destino duplicado: ${link}`);
 		hrefs.add(link);
 	}
-	check(/aria-label="Ver detalhes: [^"]+"/.test(card), `Card ${index + 1}: link sem nome acessível.`);
+	const heading = card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1] ?? '';
+	const anchor = card.match(/<a\b[^>]*class="home-service-card__link"[^>]*>/)?.[0] ?? '';
+	check(Boolean(heading) && Boolean(anchor) && !/\saria-label(?:ledby)?=/.test(anchor) && card.includes('Ver serviço'),
+		`Card ${index + 1}: o nome nativo do link deve incluir o título e a ação, sem substituir o texto visível.`);
 	check(/<h3\b[^>]*>[^<]+<\/h3>/.test(card), `Card ${index + 1}: H3 ausente.`);
 	check(/<p\b[^>]*>[^<]+<\/p>/.test(card), `Card ${index + 1}: descrição ausente.`);
 	const img = card.match(/<img\b[^>]*>/)?.[0] ?? '';

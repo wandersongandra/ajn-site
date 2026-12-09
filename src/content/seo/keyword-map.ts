@@ -42,7 +42,7 @@ export const keywordMap = {
 		primaryKeyword: 'elaboração de PGR',
 		secondaryKeywords: ['gerenciamento de riscos ocupacionais', 'inventário de riscos', 'plano de ação'],
 		intent: 'comercial',
-		title: 'Elaboração de PGR e gestão de riscos ocupacionais | AJN',
+		title: 'Elaboração e revisão de PGR em Belo Horizonte | AJN',
 		description: 'Elaboração e revisão de PGR em Belo Horizonte, com inventário de riscos e plano de ação conforme a NR-1. Veja o escopo e peça orçamento à AJN.',
 	},
 	'/medicoes-ambientais-ocupacionais': {
@@ -57,7 +57,7 @@ export const keywordMap = {
 		secondaryKeywords: ['avaliação previdenciária', 'agentes de exposição', 'responsabilidade técnica'],
 		intent: 'comercial',
 		title: 'Emissão de LTCAT em BH e MG | AJN Consultoria e Engenharia',
-		description: 'Entenda o que o LTCAT avalia, quem pode assiná-lo e quais informações sua empresa deve reunir. Solicite uma avaliação de escopo à AJN.',
+		description: 'Emissão e revisão de LTCAT para empresas em Belo Horizonte. Entenda as etapas da avaliação, a responsabilidade técnica e como solicitar orçamento.',
 	},
 	'/blog': {
 		primaryKeyword: 'blog de segurança do trabalho',

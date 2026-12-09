@@ -7,9 +7,9 @@ export const ltcatRenovacao = {
 	description: 'Saiba quando fazer a renovação ou atualização do LTCAT da sua empresa conforme a Instrução Normativa do INSS e o Decreto 3.048/99. Atendimento em BH e MG.',
 	heading: 'Renovação e Atualização Técnica do LTCAT',
 	images: [
-		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-01.webp', alt: 'Vistoria para renovação e atualização de LTCAT' },
-		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-02.webp', alt: 'Reavaliação de agentes nocivos e layout operacional' },
-		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-03.webp', alt: 'Atualização de laudo técnico previdenciário' },
+		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-01.webp', alt: 'Profissional uniformizado segura folhas de papel ao lado de uma mesa com documentos' },
+		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-02.webp', alt: 'Ilustração de equipamentos de proteção ao lado da sigla LTCAT' },
+		{ src: '/images/content/marketing/ltcat-renovacao/ltcat-renovacao-03.webp', alt: 'Infográfico com as siglas PGR, PCMSO e LTCAT acima do logotipo do eSocial' },
 	],
 	sections: [
 		{

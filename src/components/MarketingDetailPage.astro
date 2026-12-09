@@ -3,7 +3,9 @@ import ContentSections from './ContentSections.astro';
 import PageShell from './PageShell.astro';
 import { getSstQuote } from '../utils/sst-quote';
 import type { MarketingContent } from '../content/types';
-import { Image } from 'astro:assets';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
 import { getMarketingSeo, getRelatedClusterLinks, getRelatedService, normalizeKeywordTerms } from '../utils/seo';
 import { absoluteSiteUrl, serializeJsonLd, siteOrigin } from '../utils/site';
 
@@ -14,6 +16,17 @@ interface Props {
 const { page } = Astro.props;
 const quote = getSstQuote(page.path);
 const seo = getMarketingSeo(page);
+// Dimensões reais de cada imagem: a galeria mantém a proporção original (sem cortes) e evita deslocamento de layout.
+const galleryImages = await Promise.all(page.images.map(async (image) => {
+	const file = path.join(process.cwd(), 'public', image.src);
+	try {
+		if (!fs.existsSync(file)) throw new Error('missing');
+		const { width = 600, height = 400 } = await sharp(file).metadata();
+		return { ...image, width, height };
+	} catch {
+		return { ...image, width: 600, height: 400 };
+	}
+}));
 const heading = seo.heading;
 const relatedService = getRelatedService(page.path);
 const clusterLinks = getRelatedClusterLinks(page.path).filter((item) => item.href !== relatedService?.href);
@@ -40,18 +53,18 @@ const serviceSchema = {
 <PageShell heading={heading}>
 	<div class="detail-layout">
 		<div class="detail-layout__main reading-surface">
+			<p class="service-early-cta"><a class="button" href="/contato/">Solicitar orçamento</a></p>
 			<div class="content-gallery">
-				{page.images.map((image, index) => (
-					<a href={image.src}>
-						<Image
+				{galleryImages.map((image, index) => (
+					<a href={image.src} style={`--ar: ${(image.width / image.height).toFixed(3)}`}>
+						<img
 							src={image.src}
 							alt={image.alt === page.heading ? heading : normalizeKeywordTerms(image.alt)}
-							width={900}
-							height={600}
-							format="webp"
-							loading={index === 0 ? 'eager' : 'lazy'}
+							width={image.width}
+							height={image.height}
+							loading={index < 3 ? 'eager' : 'lazy'}
 							fetchpriority={index === 0 ? 'high' : 'auto'}
-							sizes="(max-width: 768px) 100vw, 900px"
+							decoding="async"
 						/>
 					</a>
 				))}

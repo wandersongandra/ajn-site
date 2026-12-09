@@ -1,7 +1,5 @@
 import ajnPhoto from '../../assets/blog/ajn/nr-35-trabalho-em-altura-e-seguranca.webp';
-import image3 from '../../assets/blog/blog-nr-35-trabalho-em-altura-e-seguranca-617cbcb850.jpg';
-import image4 from '../../assets/blog/blog-nr-35-trabalho-em-altura-e-seguranca-fc3004f67a.jpg';
-import image5 from '../../assets/blog/blog-nr-35-trabalho-em-altura-e-seguranca-c4468ddb3e.jpg';
+import fallProtectionGear from '../../assets/blog/blog-nr-35-trabalho-em-altura-e-seguranca-fc3004f67a.jpg';
 
 import type { BlogContentData } from '../types';
 
@@ -14,10 +12,10 @@ export const blogNr35TrabalhoEmAlturaESeguranca = {
 	pubDate: "2025-01-24",
 	updatedAt: "2026-10-07",
 	author: "Admin",
-	image: { src: ajnPhoto, alt: 'Trabalhador em plataforma elevatória durante serviço industrial' },
+	image: { src: ajnPhoto, alt: 'Profissionais em plataforma elevatória verde dentro de um galpão' },
 	categories: ['Blog'],
 	tags: ["NR-35","trabalho em altura","treinamento presencial","escadas"],
-	gallery: [{ src: image3, alt: "NR-35: Trabalho em Altura e Segurança" }, { src: image4, alt: "NR-35: Trabalho em Altura e Segurança" }, { src: image5, alt: "NR-35: Trabalho em Altura e Segurança" }],
+	gallery: [{ src: fallProtectionGear, alt: "Cinturão de segurança e acessórios de proteção contra quedas dispostos sobre uma mesa" }],
 	sections: [
   {
     "heading": "",

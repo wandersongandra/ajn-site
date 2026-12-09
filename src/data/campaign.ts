@@ -5,7 +5,7 @@ import { site } from './home';
  * Para encerrar a campanha, mude BLACK_FRIDAY_ACTIVE para false e gere o site de novo.
  * A faixa some do HTML; não há preço, percentual de desconto nem mudança de deploy.
  */
-export const BLACK_FRIDAY_ACTIVE = true;
+export const BLACK_FRIDAY_ACTIVE = false;
 
 const CAMPAIGN_MESSAGE = 'Olá! Vim pela Black Friday AJN e quero um orçamento.';
 
