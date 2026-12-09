@@ -1,4 +1,5 @@
 ---
+import { functionalScript } from '../utils/functional-script';
 import '../styles/header.css';
 import BlackFridayBanner from './BlackFridayBanner.astro';
 import { navigation, site } from '../data/home';
@@ -75,4 +76,4 @@ const submenuId = (href: string) => 'submenu-' + normalizedHref(href).replace(/^
 	</div>
 </header>
 
-<script src="/scripts/header.js" is:inline defer></script>
+<script src={functionalScript('header')} is:inline defer></script>

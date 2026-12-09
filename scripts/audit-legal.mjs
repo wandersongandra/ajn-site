@@ -89,7 +89,7 @@ for (const filename of ownScripts) {
 	const content = await readFile(filename, 'utf8');
 	if (filename.replaceAll('\\', '/').endsWith('/scripts/privacy-notice.js')) {
     expect(content.includes('ajn-cookie-preferences-v2') &&
-      content.includes("if (loaded || !id || !enabled) return;") &&
+      content.includes("if (loaded || !id || !enabled || !pagePath) return;") &&
       content.includes("window.localStorage.setItem(KEY") &&
       content.includes("window.location.reload()"),
       'Consentimento: bloqueio prévio, armazenamento ou revogação não encontrados.');

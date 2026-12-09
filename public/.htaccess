@@ -32,6 +32,19 @@
 	Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), clipboard-read=(), clipboard-write=(), geolocation=(), microphone=(), payment=(), usb=()"
 </IfModule>
 
+# Cache is scoped by path as well as name: never pin HTML or unhashed JS.
+FileETag MTime Size
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/scripts/(?:[^/]+/)*[^/]+\.js$#">
+        Header onsuccess unset Cache-Control
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]{8}(?:_[A-Za-z0-9_-]+)?\.(?:css|js|avif|webp|png|jpe?g|svg|woff2?)$#">
+        Header onsuccess unset Cache-Control
+        Header always set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+
 # Remoção 2026-10: elétrica, elevadores, SPDA e cabeamento
 <IfModule mod_alias.c>
     RedirectMatch 301 ^/analise-projetos-eletricos-bh/?$ /servicos

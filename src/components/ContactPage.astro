@@ -1,6 +1,9 @@
 ---
+import { functionalScript } from '../utils/functional-script';
 import PageShell from './PageShell.astro';
 import { site } from '../data/home';
+
+const telHref = `tel:+${new URL(site.phoneHref).pathname.slice(1)}`;
 
 const configuredEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim() ?? '';
 // Sem endpoint HTTPS confirmado, não renderizamos um formulário que não pode enviar.
@@ -16,6 +19,17 @@ const contactEndpoint = (() => {
 
 <PageShell heading="Contato e orçamento">
 	<div class="contact-layout">
+		<div class="contact-page__quick-actions" role="group" aria-label="Canais para solicitar orçamento">
+			<a class="button" href={site.phoneHref} target="_blank" rel="noopener noreferrer"
+				data-contact-channel="whatsapp" data-contact-placement="contact_header" data-contact-service="geral">WhatsApp</a>
+			{contactEndpoint ? (
+				<a class="button button--outline" href="#contact-form"
+					data-contact-channel="contact_form_nav" data-contact-placement="contact_header" data-contact-service="geral">Formulário</a>
+			) : (
+				<a class="button button--outline" href={telHref}
+					data-contact-channel="phone" data-contact-placement="contact_header" data-contact-service="geral">Ligar para a AJN</a>
+			)}
+		</div>
 		<section class="contact-page contact-page--info" aria-labelledby="contact-info-title">
 			<div class="contact-page__intro">
 				<p class="contact-page__eyebrow">Atendimento AJN</p>
@@ -40,7 +54,7 @@ const contactEndpoint = (() => {
 					</span>
 					<div>
 						<h3>Telefone e WhatsApp</h3>
-						<a class="contact-page__phone" href={site.phoneHref} target="_blank" rel="nofollow noopener noreferrer">{site.phone}</a>
+						<a class="contact-page__phone" href={telHref} data-contact-channel="phone" data-contact-placement="contact_info" data-contact-service="geral">{site.phone}</a>
 					</div>
 				</div>
 
@@ -50,7 +64,7 @@ const contactEndpoint = (() => {
 					</span>
 					<div>
 						<h3>E-mail</h3>
-						<a class="contact-page__email" href={`mailto:${site.email}`}>{site.email}</a>
+						<a class="contact-page__email" href={`mailto:${site.email}`} data-contact-channel="email" data-contact-placement="contact_info" data-contact-service="geral">{site.email}</a>
 					</div>
 				</div>
 			</div>
@@ -62,12 +76,15 @@ const contactEndpoint = (() => {
 		</section>
 
 		{contactEndpoint ? (
-			<section class="contact-page contact-page--form" aria-labelledby="contact-form-title">
+			<section id="contact-form" tabindex="-1" class="contact-page contact-page--form" aria-labelledby="contact-form-title">
 				<div class="contact-page__form-header">
 					<p class="contact-page__eyebrow">Fale com a AJN</p>
 					<h2 id="contact-form-title">Envie sua mensagem</h2>
 					<p>Preencha os campos abaixo e conte brevemente como podemos ajudar.</p>
 				</div>
+				<noscript>
+					<p>Sem JavaScript, este formulário não pode enviar mensagens. Para pedir um orçamento, <a href={telHref}>ligue para a AJN</a>, <a href={`mailto:${site.email}`}>envie um e-mail</a> ou <a href={site.phoneHref} target="_blank" rel="noopener noreferrer">fale pelo WhatsApp</a>.</p>
+				</noscript>
 				<form
 					class="contact-form"
 					data-contact-form
@@ -90,12 +107,13 @@ const contactEndpoint = (() => {
 					<div class="contact-form__row">
 						<div class="contact-form__field">
 							<label for="contact-phone">Telefone <span aria-hidden="true">*</span></label>
-							<input id="contact-phone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required />
+							<input id="contact-phone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="contact-phone-help" required />
+							<small id="contact-phone-help">Use DDD no Brasil ou + e o DDI para outros países.</small>
 						</div>
 						<div class="contact-form__field">
-							<label for="contact-source">Como nos conheceu <span aria-hidden="true">*</span></label>
-							<select id="contact-source" name="como_nos_conheceu" required>
-								<option value="">Selecione</option>
+							<label for="contact-source">Como nos conheceu (opcional)</label>
+							<select id="contact-source" name="como_nos_conheceu">
+								<option value="">Não informado</option>
 								<option>Busca do Google</option>
 								<option>Outros Buscadores</option>
 								<option>Indicação</option>
@@ -106,8 +124,8 @@ const contactEndpoint = (() => {
 	
 					<div class="contact-form__field">
 						<label for="contact-attachment">Anexo</label>
-						<input id="contact-attachment" name="anexo" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
-						<small>PDF, DOC, DOCX, JPG ou PNG.</small>
+						<input id="contact-attachment" name="anexo" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-describedby="contact-attachment-help" />
+						<small id="contact-attachment-help">PDF, DOC, DOCX, JPG ou PNG, até 5 MB. <strong>Não envie dados clínicos ou médicos, como ASOs, exames, atestados ou prontuários.</strong></small>
 					</div>
 	
 					<div class="contact-form__field">
@@ -135,10 +153,10 @@ const contactEndpoint = (() => {
 			</section>
 		)}
 		<div class="contact-page__alternate-actions" aria-label="Canais alternativos de atendimento">
-			<a class="button" href={site.phoneHref} target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
-			<a class="contact-page__email" href={`mailto:${site.email}`}>Enviar e-mail</a>
+			<a class="button" href={site.phoneHref} target="_blank" rel="noopener noreferrer" data-contact-channel="whatsapp" data-contact-placement="contact_footer" data-contact-service="geral">Conversar pelo WhatsApp</a>
+			<a class="contact-page__email" href={`mailto:${site.email}`} data-contact-channel="email" data-contact-placement="contact_footer" data-contact-service="geral">Enviar e-mail</a>
 		</div>
 	</div>
 </PageShell>
 
-<script is:inline src="/scripts/contact-form.js" defer></script>
+<script is:inline src={functionalScript('contact-form')} defer></script>

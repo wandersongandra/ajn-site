@@ -13,6 +13,18 @@
     return '';
   }
 
+  function isValidPhone(value) {
+    const raw = value.trim();
+    if (!/^\+?[0-9\s()-]+$/.test(raw)) return false;
+    if (/[()]/.test(raw.replace(/\([0-9]+\)/g, ''))) return false;
+    const digits = raw.replace(/[^0-9]/g, '');
+    if (raw.startsWith('+')) {
+      if (digits.startsWith('55')) return /^55[1-9]{2}\d{8,9}$/.test(digits);
+      return /^[1-9]\d{7,14}$/.test(digits);
+    }
+    return /^[1-9]{2}\d{8,9}$/.test(digits);
+  }
+
   function isSecureEndpoint(value) {
     try {
       const url = new URL(value);
@@ -39,30 +51,35 @@
     const status = form.querySelector('[data-contact-status]');
     const submit = form.querySelector('button[type="submit"]');
     const attachment = form.querySelector('input[type="file"]');
+    const phone = form.querySelector('input[name="telefone"]');
     let submitting = false;
     let retrySubmissionId = '';
     let retrySnapshot = '';
 
-    if (!status || !submit) return;
+    if (!status || !submit || !phone) return;
     submit.disabled = false;
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
 
     form.addEventListener('submit', async (event) => {
-      if (submitting) {
-        event.preventDefault();
-        return;
-      }
-      if (!form.checkValidity()) return;
+      event.preventDefault();
+      if (submitting || !form.checkValidity()) return;
 
       const honeypot = form.querySelector('input[name="website"]');
       if (honeypot?.value) {
-        event.preventDefault();
         setStatus(status, 'Não foi possível enviar agora. Use o WhatsApp ou o e-mail da AJN.', 'error');
+        return;
+      }
+
+      if (!isValidPhone(phone.value)) {
+        const error = 'Informe um telefone com DDD e 10 ou 11 dígitos, ou um número internacional começando por +DDI.';
+        phone.setCustomValidity(error);
+        setStatus(status, error, 'error');
+        phone.reportValidity();
         return;
       }
 
       const fileError = getFileError(attachment?.files?.[0]);
       if (fileError) {
-        event.preventDefault();
         setStatus(status, fileError, 'error');
         attachment?.focus();
         return;
@@ -70,13 +87,12 @@
 
       const endpoint = form.dataset.contactEndpoint || '';
       if (!isSecureEndpoint(endpoint)) {
-        event.preventDefault();
         setStatus(status, 'O envio não está disponível neste momento. Use o WhatsApp ou o e-mail da AJN.', 'error');
         return;
       }
 
-      event.preventDefault();
       const formData = new FormData(form);
+      if (formData.get('como_nos_conheceu') === '') formData.delete('como_nos_conheceu');
       const submissionSnapshot = [...form.querySelectorAll('input, textarea, select')]
         .map((control) => `${control.name}\u0000${control.type === 'file'
           ? [...(control.files || [])].map((file) => `${file.name}:${file.size}:${file.lastModified || 0}`).join(',')
@@ -113,7 +129,7 @@
         form.reset();
         retrySubmissionId = '';
         retrySnapshot = '';
-        setStatus(status, 'Mensagem enviada. A equipe da AJN responderá pelos canais informados.', 'success');
+        setStatus(status, 'Solicitação recebida para retorno pelos canais informados.', 'success');
         window.dispatchEvent(new CustomEvent('ajn:contact-form-submit'));
       } catch {
         setStatus(status, 'Não foi possível enviar agora. Seus dados permaneceram no formulário; tente o WhatsApp ou o e-mail da AJN.', 'error');

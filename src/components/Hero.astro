@@ -1,5 +1,5 @@
 ---
-import { hero } from '../data/home';
+import { hero, site } from '../data/home';
 ---
 
 <section class="hero" style={`--hero-image: url('${hero.image}')`} aria-labelledby="hero-title">
@@ -9,7 +9,9 @@ import { hero } from '../data/home';
 			<h1 id="hero-title">{hero.title}</h1>
 			<p class="hero__lead">{hero.description}</p>
 			<div class="hero__actions">
-				<a class="button" href="/contato/">Solicitar atendimento</a>
+				<a class="button" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="hero_primary" data-contact-service="geral">Formulário</a>
+				<a class="button button--outline" href={site.phoneHref} target="_blank" rel="noopener noreferrer"
+					data-contact-channel="whatsapp" data-contact-placement="hero_secondary" data-contact-service="geral">WhatsApp</a>
 				<a class="button button--outline" href="/servicos/">Conhecer os serviços</a>
 			</div>
 		</div>

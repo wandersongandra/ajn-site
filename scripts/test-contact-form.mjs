@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const code = await readFile('public/scripts/contact-form.js', 'utf8');
 
-function setup({ responseOk = true, responseStatus, file = null, endpoint = 'https://forms.example.test/contact', honeypotValue = '', pendingFetch = false, fakeTimeout = false } = {}) {
+function setup({ responseOk = true, responseStatus, file = null, endpoint = 'https://forms.example.test/contact', honeypotValue = '', phoneValue = '31999999999', sourceValue = 'Busca do Google', pendingFetch = false, fakeTimeout = false } = {}) {
   const handlers = {};
   const calls = [];
   let resolveFetch;
@@ -19,24 +19,31 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
   };
   const submit = { disabled: false, textContent: 'Enviar mensagem' };
   const attachment = { name: 'anexo', type: 'file', value: '', files: file ? [file] : [], disabled: false, focus() { this.focused = true; } };
+  const phone = {
+    name: 'telefone', type: 'tel', value: phoneValue, disabled: false,
+    addEventListener(event, fn) { handlers['phone:' + event] = fn; },
+    setCustomValidity(message) { this.error = message; },
+    reportValidity() { this.reported = true; },
+  };
   const controls = [
     { name: 'nome', type: 'text', value: 'Pessoa', disabled: false },
     { name: 'email', type: 'email', value: 'pessoa@example.test', disabled: false },
-    { name: 'telefone', type: 'tel', value: '31999999999', disabled: false },
-    { name: 'como_nos_conheceu', type: 'select-one', value: 'Busca do Google', disabled: false },
+    phone,
+    { name: 'como_nos_conheceu', type: 'select-one', value: sourceValue, disabled: false },
     attachment,
     { name: 'mensagem', type: 'textarea', value: 'Mensagem de teste', disabled: false },
   ];
   const honeypot = { value: honeypotValue };
   const form = {
     dataset: { contactEndpoint: endpoint },
-    checkValidity() { return true; },
+    checkValidity() { return !phone.error; },
     addEventListener(type, handler) { handlers[type] = handler; },
     querySelector(selector) {
       if (selector === '[data-contact-status]') return status;
       if (selector === 'button[type="submit"]') return submit;
       if (selector === 'input[type="file"]') return attachment;
       if (selector === 'input[name="website"]') return honeypot;
+      if (selector === 'input[name="telefone"]') return phone;
       return null;
     },
     querySelectorAll(selector) {
@@ -63,8 +70,10 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
     return Promise.resolve({ ok: statusCode >= 200 && statusCode < 300, status: statusCode });
   };
   class FormData {
-    constructor(value) { this.form = value; this.fields = []; }
+    constructor() { this.fields = controls.map(control => [control.name, control.value]); }
     append(name, value) { this.fields.push([name, value]); }
+    get(name) { return this.fields.find(field => field[0] === name)?.[1] ?? null; }
+    delete(name) { this.fields = this.fields.filter(field => field[0] !== name); }
   }
   class CustomEvent {
     constructor(type) { this.type = type; }
@@ -85,6 +94,7 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
     submit,
     form,
     honeypot,
+    phone,
     resolveFetch: (value = { ok: responseOk }) => resolveFetch?.(value),
     triggerTimeout: () => timeoutCallback?.(),
     rejectFetch,
@@ -99,7 +109,7 @@ test('envia multipart apenas para endpoint HTTPS e confirma resposta 2xx', async
   assert.equal(state.form.wasReset, true);
   assert.equal(state.status.dataset.state, 'success');
   assert.equal(state.status.focused, true);
-  assert.match(state.status.textContent, /Mensagem enviada/);
+  assert.match(state.status.textContent, /Solicitação recebida para retorno/);
   assert.deepEqual(state.calls.map(([type]) => type), ['fetch', 'event']);
 });
 
@@ -211,8 +221,33 @@ test('reutiliza o identificador ao repetir o mesmo envio após timeout', async (
     .filter(([type]) => type === 'fetch')
     .map(([, , options]) => options.body.fields);
   assert.equal(fetchBodies.length, 2);
-  assert.equal(fetchBodies[0][0][0], 'submission_id');
-  assert.equal(fetchBodies[0][0][1], fetchBodies[1][0][1]);
+  const ids = fetchBodies.map(fields => fields.find(([name]) => name === 'submission_id')?.[1]);
+  assert.ok(ids[0]);
+  assert.equal(ids[0], ids[1]);
   state.resolveFetch({ ok: true });
   await second;
+});
+
+test('aceita 204 sem origem de contato e não promete entrega de e-mail', async () => {
+  const state = setup({ responseStatus: 204, sourceValue: '' });
+  await state.handlers.submit({ preventDefault() {} });
+  const body = state.calls[0][2].body;
+  assert.equal(body.get('como_nos_conheceu'), null);
+  assert.equal(state.form.wasReset, true);
+  assert.equal(state.status.textContent, 'Solicitação recebida para retorno pelos canais informados.');
+});
+
+test('valida telefone com DDD ou +DDI e rejeita letras antes de consultar o receptor', async () => {
+  for (const phoneValue of ['abc', '3199999ABCD', '00000000000', '98473-4545', '+00123456789', '(31 98473-4545']) {
+    const state = setup({ phoneValue });
+    await state.handlers.submit({ preventDefault() {} });
+    assert.equal(state.calls.length, 0, phoneValue);
+    assert.equal(state.phone.reported, true);
+    assert.match(state.status.textContent, /DDD/);
+  }
+  for (const phoneValue of ['(31) 3847-3456', '(31) 98473-3456', '+55 (31) 98473-3456', '+44 20 7946-0958']) {
+    const state = setup({ phoneValue });
+    await state.handlers.submit({ preventDefault() {} });
+    assert.equal(state.status.dataset.state, 'success', phoneValue);
+  }
 });

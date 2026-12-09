@@ -43,7 +43,7 @@ export const keywordMap = {
 		secondaryKeywords: ['gerenciamento de riscos ocupacionais', 'inventário de riscos', 'plano de ação'],
 		intent: 'comercial',
 		title: 'Elaboração e revisão de PGR em Belo Horizonte | AJN',
-		description: 'Elaboração e revisão de PGR em Belo Horizonte, com inventário de riscos e plano de ação conforme a NR-1. Veja o escopo e peça orçamento à AJN.',
+		description: 'Elaboração e revisão de PGR em Belo Horizonte (MG), com inventário de riscos e plano de ação. Veja o escopo e peça orçamento.',
 	},
 	'/medicoes-ambientais-ocupacionais': {
 		primaryKeyword: 'medições ambientais ocupacionais',
@@ -57,7 +57,7 @@ export const keywordMap = {
 		secondaryKeywords: ['avaliação previdenciária', 'agentes de exposição', 'responsabilidade técnica'],
 		intent: 'comercial',
 		title: 'Emissão de LTCAT em BH e MG | AJN Consultoria e Engenharia',
-		description: 'Emissão e revisão de LTCAT para empresas em Belo Horizonte. Entenda as etapas da avaliação, a responsabilidade técnica e como solicitar orçamento.',
+		description: 'Emissão e revisão de LTCAT para empresas em Belo Horizonte (MG). Confira as etapas da avaliação e os dados para pedir uma proposta.',
 	},
 	'/blog': {
 		primaryKeyword: 'blog de segurança do trabalho',
@@ -106,7 +106,7 @@ export const keywordMap = {
 		secondaryKeywords: ['saúde ocupacional', 'exames ocupacionais', 'gestão de ASOs'],
 		intent: 'comercial',
 		title: 'Gestão de PCMSO e ASOs para empresas em BH | AJN',
-		description: 'Gestão de PCMSO e ASOs para empresas em Belo Horizonte. Entenda o papel da AJN, quem coordena o programa e como organizar os exames ocupacionais.',
+		description: 'Gestão de PCMSO e ASOs em Belo Horizonte (MG). Conheça o papel da AJN e do médico responsável pelos exames ocupacionais.',
 	},
 	'/servicos/pericias-em-periculosidade-e-insalubridade': {
 		primaryKeyword: 'perícia de insalubridade e periculosidade',
@@ -245,7 +245,7 @@ export const keywordMap = {
 		secondaryKeywords: ['NR-1 e NR-7', 'inventário de riscos e exames', 'SST para empresas'],
 		intent: 'informacional',
 		title: 'Como alinhar PGR e PCMSO na prática | AJN',
-		description: 'Entenda como o inventário de riscos orienta o PCMSO, o que RH e SST precisam conferir juntos e quando encaminhar mudanças ao médico responsável.',
+		description: 'Guia de integração entre PGR e PCMSO em Belo Horizonte (MG). Veja como RH e SST relacionam o inventário de riscos aos exames.',
 		heading: 'Como alinhar PGR e PCMSO na prática',
 	},
 	'/elaboracao-pgr-pcmso': {

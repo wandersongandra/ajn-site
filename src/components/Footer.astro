@@ -1,7 +1,9 @@
 ---
 import { navigation, site } from '../data/home';
+import { getSstQuote } from '../utils/sst-quote';
 
 const copyrightYear = new Date().getFullYear();
+const serviceId = getSstQuote(Astro.url.pathname.replace(/\/+$/, ''))?.serviceId ?? 'geral';
 ---
 
 <footer class="site-footer" aria-label="Rodapé AJN Consultoria e Engenharia">
@@ -31,10 +33,10 @@ const copyrightYear = new Date().getFullYear();
 		<div class="footer__contact">
 			<h2>Contato</h2>
 			<address>{site.fullAddress}</address>
-			<a href={site.phoneHref} rel="nofollow noopener noreferrer" target="_blank">{site.phone}</a>
-			<a href={`mailto:${site.email}`}>{site.email}</a>
+			<a href={site.phoneHref} rel="nofollow noopener noreferrer" target="_blank" data-contact-channel="whatsapp" data-contact-placement="site_footer" data-contact-service={serviceId}>{site.phone}</a>
+			<a href={`mailto:${site.email}`} data-contact-channel="email" data-contact-placement="site_footer" data-contact-service={serviceId}>{site.email}</a>
 			<div class="footer__actions">
-				<a class="footer__button" href="/contato/">Solicitar atendimento <span aria-hidden="true">↗</span></a>
+				<a class="footer__button" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="site_footer" data-contact-service={serviceId}>Solicitar atendimento <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
 
@@ -43,7 +45,7 @@ const copyrightYear = new Date().getFullYear();
 			<div class="footer__social">
 				<a href={site.linkedin} target="_blank" rel="nofollow noopener noreferrer" aria-label="LinkedIn da AJN"><img src="/images/icons/linkedin.png" alt="" width="38" height="38" loading="lazy" decoding="async" /></a>
 				<a href={site.instagram} target="_blank" rel="nofollow noopener noreferrer" aria-label="Instagram da AJN"><img src="/images/icons/instagram.png" alt="" width="38" height="38" loading="lazy" decoding="async" /></a>
-				<a href={site.phoneHref} target="_blank" rel="nofollow noopener noreferrer" aria-label="WhatsApp da AJN"><img src="/images/icons/whatsapp-icon.svg" alt="" width="38" height="38" loading="lazy" decoding="async" /></a>
+				<a href={site.phoneHref} target="_blank" rel="nofollow noopener noreferrer" aria-label="WhatsApp da AJN" data-contact-channel="whatsapp" data-contact-placement="site_footer" data-contact-service={serviceId}><img src="/images/icons/whatsapp-icon.svg" alt="" width="38" height="38" loading="lazy" decoding="async" /></a>
 			</div>
 		</div>
 	</div>

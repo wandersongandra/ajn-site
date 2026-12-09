@@ -2,6 +2,7 @@
 import ContentSections from './ContentSections.astro';
 import Foto from './Foto.astro';
 import PageShell from './PageShell.astro';
+import QuoteActions from './QuoteActions.astro';
 import { getSstQuote } from '../utils/sst-quote';
 import type { ServiceContent } from '../content/types';
 import { getRelatedClusterLinks, normalizeKeywordTerms } from '../utils/seo';
@@ -92,7 +93,7 @@ const sections = page.sections.map((section, index) => index === 0 && section.he
 ---
 
 <PageShell heading={page.heading}>
-	<p class="service-early-cta"><a class="button" href="/contato/">Solicitar orçamento</a></p>
+	<QuoteActions quote={quote} />
 	<div class="service-detail-wp">
 		<div class="service-detail-wp__image">
 			{fotoServico ? (
@@ -137,8 +138,8 @@ const sections = page.sections.map((section, index) => index === 0 && section.he
 				</nav>
 			)}
 			<p class="page-cta">{quote ? (
-				<a class="button" href={quote.href} target="_blank" rel="noopener noreferrer">{quote.label} pelo WhatsApp</a>
-			) : <a class="button" href="/contato/">Entre em contato</a>}</p>
+				<a class="button" href={quote.href} target="_blank" rel="noopener noreferrer" data-contact-channel="whatsapp" data-contact-placement="service_footer" data-contact-service={quote.serviceId}>{quote.label} pelo WhatsApp</a>
+			) : <a class="button" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="service_footer" data-contact-service="geral">Entre em contato</a>}</p>
 		</div>
 	</div>
 </PageShell>

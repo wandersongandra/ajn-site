@@ -101,7 +101,7 @@ test('medição de ruído conecta pesquisa informativa à avaliação e ao conta
 
 
 test('páginas de contratação usam WhatsApp com mensagem de serviço e mantêm o formulário como alternativa', () => {
-	const anchor = /<p class="page-cta">\s*<a class="button" href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<\/a>/;
+	const anchor = /<p class="page-cta">\s*<a class="button" href="([^"]+)" target="_blank" rel="noopener noreferrer"[^>]*>([^<]+)<\/a>/;
 	for (const [key, service, subject] of [
 		['pgr', 'PGR', 'elaboração ou revisão do PGR'],
 		['pgrPcmsoQuote', 'PGR e PCMSO', 'elaboração conjunta de PGR e PCMSO'],
@@ -118,9 +118,13 @@ test('páginas de contratação usam WhatsApp com mensagem de serviço e mantêm
 		assert.deepEqual([...url.searchParams.keys()], ['text']);
 		assert.ok(url.searchParams.get('text').includes(subject));
 		assert.equal(result[2], `Pedir orçamento de ${service} pelo WhatsApp`);
-		assert.match(pages[key], /href="\/contato\/"/);
+		const earlyActions = pages[key].match(/<div class="service-early-cta service-early-cta--contextual"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+		assert.ok(earlyActions, key + ': falta par de CTAs no início');
+		assert.ok(earlyActions.includes(`href="${result[1]}" target="_blank" rel="noopener noreferrer"`));
+		assert.match(earlyActions, /data-contact-channel="whatsapp".*?>WhatsApp<\/a>/);
+		assert.match(earlyActions, /href="\/contato\/"[^>]*data-contact-channel="contact_form_nav"[^>]*>Formulário<\/a>/);
 	}
-	assert.match(pages.pgrPcmsoGuide, /class="page-cta">\s*<a class="button" href="\/contato\/">/);
+	assert.match(pages.pgrPcmsoGuide, /class="page-cta">\s*<a class="button" href="\/contato\/"[^>]*>/);
 });
 
 test('PGR, PCMSO e LTCAT separam a intenção da página e mantêm os destinos canônicos', () => {

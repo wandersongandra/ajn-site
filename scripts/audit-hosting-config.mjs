@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { extractScriptElements, getHtmlAttributeValue, hasExactHtmlAttribute, isJsonLdScript } from './security-html.mjs';
 import { cspSourcesEqual, cspSourceIsExact, isAllowedResourceUrl } from './hosting-policy.mjs';
 
@@ -38,6 +39,33 @@ check(!/Strict-Transport-Security[^\r\n]*(?:includeSubDomains|preload)/i.test(co
 check(/RewriteRule \^ https:\/\/ajnengenharia\.com\.br%\{REQUEST_URI\} \[R=301,L,NE\]/.test(config),
 	'O redirecionamento de www para o host canônico deve ser permanente após homologação.');
 
+// Interpret the actual Apache path predicates instead of merely searching for TTLs.
+const rules = [...config.matchAll(/<If "%\{REQUEST_URI\} =~ m#([^#]+)#">([\s\S]*?)<\/If>/g)].map(([, pattern, block]) => ({
+	matches: new RegExp(pattern), policy: block.match(/Header always set Cache-Control "([^"]+)"/)?.[1],
+	resets: /Header onsuccess unset Cache-Control/.test(block),
+}));
+check(rules.length === 2 && rules.every(rule => rule.resets), 'Cabeçalhos de cache devem ter exatamente dois escopos explícitos.');
+check((config.match(/^\s*Header [^\r\n]*set Cache-Control "/gm) ?? []).length === 2, 'Não aplicar cache longo fora das regras segmentadas.');
+check(/^FileETag MTime Size$/m.test(config), 'Scripts revalidados precisam de ETag.');
+const cacheFor = path => rules.filter(rule => rule.matches.test(path)).map(rule => rule.policy).join('|');
+const revalidate = 'public, max-age=0, must-revalidate';
+const immutable = 'public, max-age=31536000, immutable';
+for (const p of ['/index.html', '/', '/contato/', '/scripts/plain.css', '/_astro/main.css', '/_astro/index.abcdefgh.html', '/images/exemplo.AbCd1234.webp']) {
+	check(cacheFor(p) === '', 'Esta URL não deve receber cache imutável nem regra de scripts: ' + p);
+}
+for (const f of await readdir('dist/scripts')) {
+	if (f.endsWith('.js')) check(cacheFor('/scripts/' + f) === revalidate, 'Script público deve revalidar: ' + f);
+}
+const fingerprinted = await readdir('dist/_astro');
+for (const f of fingerprinted) check(cacheFor('/_astro/' + f) === immutable, 'Asset fingerprintado sem regra imutável: ' + f);
+const expectedScripts = new Map();
+for (const name of ['header', 'privacy-notice', 'contact-form']) {
+	const pathname = '/scripts/' + name + '.js';
+	const bytes = await readFile('dist' + pathname);
+	expectedScripts.set(pathname, createHash('sha256').update(bytes).digest('hex').slice(0, 16));
+}
+const observedScripts = new Set();
+
 async function walk(directory) {
 	const entries = await readdir(directory, { withFileTypes: true });
 	const files = [];
@@ -67,6 +95,14 @@ for (const filepath of artifacts) {
 		continue;
 	}
 	for (const script of extractScriptElements(body)) {
+		const src = getHtmlAttributeValue(script.attributes, 'src');
+		if (src) {
+			const url = new URL(src, productionOrigin);
+			if (expectedScripts.has(url.pathname)) {
+				check(src === url.pathname + '?v=' + expectedScripts.get(url.pathname), filepath + ': URL de JS sem revisão correspondente ao conteúdo: ' + src);
+				observedScripts.add(url.pathname);
+			}
+		}
 		if (isJsonLdScript(script.attributes)) {
 			try { JSON.parse(script.body); }
 			catch { failures.push(filepath + ': JSON-LD inválido ou não escapado corretamente.'); }
@@ -97,10 +133,11 @@ for (const filepath of artifacts) {
 	}
 }
 
+check(observedScripts.size === expectedScripts.size, 'Nem todos os scripts funcionais foram encontrados.');
 if (failures.length) {
 	failures.forEach(message => console.error('[hosting-config][FAIL] ' + message));
 	process.exitCode = 1;
 } else {
 	console.log('[hosting-config] PASS: CSP enforced preservada, candidata em Report-Only e ' +
-		htmlFiles.length + ' HTML + CSS verificados. Não comprova configuração live da Hostinger.');
+		htmlFiles.length + ' HTML + CSS, ' + fingerprinted.length + ' assets imutáveis e ' + observedScripts.size + ' scripts com revisão verificados. Não comprova configuração live da Hostinger.');
 }

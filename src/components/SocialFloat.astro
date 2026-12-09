@@ -1,5 +1,8 @@
 ---
 import { site } from '../data/home';
+import { getSstQuote } from '../utils/sst-quote';
+
+const serviceId = getSstQuote(Astro.url.pathname.replace(/\/+$/, ''))?.serviceId ?? 'geral';
 // A home já apresenta canais de contato próprios. Evite ícones sobre os cards.
 const showSocialRail = Astro.url.pathname !== '/';
 ---
@@ -18,6 +21,6 @@ const showSocialRail = Astro.url.pathname !== '/';
 	</aside>
 )}
 
-<a class="whatsapp-float" href={site.phoneHref} target="_blank" rel="noopener noreferrer" aria-label="Fale com a AJN pelo WhatsApp">
+<a class="whatsapp-float" href={site.phoneHref} target="_blank" rel="noopener noreferrer" aria-label="Fale com a AJN pelo WhatsApp" data-contact-channel="whatsapp" data-contact-placement="floating_button" data-contact-service={serviceId}>
 	<img src="/images/icons/whatsapp-icon.svg" alt="" width="54" height="54" />
 </a>
