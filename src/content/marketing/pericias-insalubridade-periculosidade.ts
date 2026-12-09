@@ -7,9 +7,9 @@ export const periciasInsalubridadePericulosidade = {
 	description: 'Assistência técnica em perícias judiciais trabalhistas e emissão de laudos de insalubridade (NR-15) e periculosidade (NR-16) para empresas em BH e MG.',
 	heading: 'Perícias de Insalubridade e Periculosidade e Assistência Técnica',
 	images: [
-		{ src: '/images/content/marketing/pericias-insalubridade-periculosidade/pericias-insalubridade-periculosidade-01.webp', alt: 'Avaliação pericial de insalubridade e periculosidade' },
-		{ src: '/images/content/marketing/pericias-insalubridade-periculosidade/pericias-insalubridade-periculosidade-02.webp', alt: 'Medição instrumental para perícia trabalhista' },
-		{ src: '/images/content/marketing/pericias-insalubridade-periculosidade/pericias-insalubridade-periculosidade-03.webp', alt: 'Elaboração de quesitos e parecer técnico de engenharia' },
+		{ src: '/images/content/marketing/pericias-insalubridade-periculosidade/pericias-insalubridade-periculosidade-01.webp', alt: 'Diagrama comparativo de insalubridade e periculosidade' },
+		{ src: '/images/acervo-ajn/thumbs/pericias.webp', alt: 'Dois profissionais de capacete e uniforme refletivo à beira de uma escavação' },
+		{ src: '/images/content/marketing/pericias-insalubridade-periculosidade/pericias-insalubridade-periculosidade-03.webp', alt: 'Pessoas reunidas à mesa com uma pasta de documentos' },
 	],
 	sections: [
 		{

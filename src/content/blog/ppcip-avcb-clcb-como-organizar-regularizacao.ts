@@ -1,5 +1,7 @@
-import image from '../../assets/blog/ajn/ppcip-avcb-clcb-como-organizar-regularizacao.webp';
+import { foto } from '../../utils/fotos';
 import type { BlogContentData } from '../types';
+
+const { src: hydrantImage, alt: hydrantAlt } = foto('hidrante-industrial');
 
 export const blogPpcipAvcbClcbComoOrganizarRegularizacao = {
 	slug: 'ppcip-avcb-clcb-como-organizar-a-regularizacao-do-imovel',
@@ -10,7 +12,7 @@ export const blogPpcipAvcbClcbComoOrganizarRegularizacao = {
 	pubDate: '2026-10-09',
 	author: 'AJN Consultoria e Engenharia',
 	topic: 'Engenharia e prevenção contra incêndio',
-	image: { src: image, alt: 'Tubulação e hidrante de combate a incêndio em instalação industrial' },
+	image: { src: hydrantImage, alt: hydrantAlt },
 	categories: ['Engenharia e prevenção contra incêndio'],
 	tags: ['PPCIP', 'AVCB', 'CLCB', 'prevenção contra incêndio', 'regularização de imóveis'],
 	gallery: [],
@@ -33,7 +35,7 @@ export const blogPpcipAvcbClcbComoOrganizarRegularizacao = {
 		{ heading: 'Responsabilidades e perguntas frequentes', paragraphs: [
 			'O projeto substitui a implantação das medidas? Não. A documentação precisa corresponder às condições reais e às medidas exigidas para a edificação. A execução e manutenção dos sistemas devem ser tratadas com os responsáveis competentes.',
 			'AVCB e CLCB seguem o mesmo procedimento? As modalidades e critérios dependem das regras vigentes na jurisdição e do enquadramento do imóvel. Consulte a autoridade competente para o caso concreto.',
-			'AJ pode avaliar um imóvel já licenciado? Sim, a AJN divulga serviços de análise de conformidade e renovação. O escopo e a possibilidade de atendimento devem ser confirmados após conhecer o imóvel e seus documentos.'
+			'A AJN pode avaliar um imóvel já licenciado? Sim, a AJN divulga serviços de análise de conformidade e renovação. O escopo e a possibilidade de atendimento devem ser confirmados após conhecer o imóvel e seus documentos.'
 		] },
 		{ heading: 'Fontes oficiais e serviços', paragraphs: [
 			{ segments: [{ text: 'CBMMG: normas técnicas de Segurança Contra Incêndio e Pânico', href: 'https://www.bombeiros.mg.gov.br/normastecnicas' }] },

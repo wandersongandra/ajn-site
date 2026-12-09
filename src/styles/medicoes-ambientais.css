@@ -34,7 +34,7 @@
 .ajn-measure__card strong{font-size:15px;line-height:1.6;color:var(--brand-dark)}
 .ajn-measure__card p{color:var(--ink);font-size:15px;line-height:1.72;margin:0}
 .ajn-measure__custom{margin-top:1.3rem;display:grid;grid-template-columns:1fr minmax(0,42%);background:#e7efe5;border:1px solid #d5e1d3;border-radius:9px;overflow:hidden}
-.ajn-measure__custom>div{padding:clamp(1.5rem,4vw,3rem)}.ajn-measure__custom a{color:var(--brand-action);font-weight:600;text-decoration:underline;text-underline-offset:.23em}
+.ajn-measure__custom>div{padding:clamp(1.5rem,4vw,3rem)}.ajn-measure__custom a{color:var(--brand-dark);font-weight:600;text-decoration:underline;text-underline-offset:.23em}
 .ajn-measure__custom figure{margin:0;position:relative;min-height:280px}
 .ajn-measure__method{padding-block:clamp(4rem,7vw,6rem)}
 .ajn-measure__method ol{list-style:none;counter-reset:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;padding:0;margin:0}

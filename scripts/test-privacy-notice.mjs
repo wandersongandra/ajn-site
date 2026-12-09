@@ -11,7 +11,12 @@ const key = 'ajn-cookie-preferences-v2';
 const now = 1700000000000;
 
 test('disclosure informa o evento do formulário e limita os dados enviados', () => {
-  for (const source of [baseLayout, cookiesPolicy, privacyPolicy]) {
+  const firstLayer = baseLayout.match(/<p id="ajn-privacy-description">(.*?)<\/p>/)?.[1] ?? '';
+  assert.match(firstLayer, /Se você aceitar, o Google Analytics 4/);
+  assert.match(firstLayer, /sem enviar dados do formulário/);
+  assert.match(firstLayer, /href="\/politica-de-cookies\/"/);
+  assert.match(baseLayout, /Não inclui nome, e-mail, telefone, mensagem ou anexo/);
+  for (const source of [cookiesPolicy, privacyPolicy]) {
     assert.match(source, /contact_form_submit/);
     assert.match(source, /apenas o caminho da página/);
     assert.match(source, /nome/);

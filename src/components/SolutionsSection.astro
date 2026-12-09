@@ -33,7 +33,7 @@ const featuredServices = [
 		<div class="home-services-grid">
 			{featuredServices.map((service, index) => (
 				<article class="service-card" data-reveal style={`--reveal-delay: ${(index % 3) * 75}ms`}>
-					<a class="home-service-card__link" href={service.href} aria-label={`Ver detalhes: ${service.title}`}>
+					<a class="home-service-card__link" href={service.href}>
 						<Foto
 							src={service.image.src}
 							focus={service.image.focus}

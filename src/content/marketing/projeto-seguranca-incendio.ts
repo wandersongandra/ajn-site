@@ -7,9 +7,9 @@ export const projetoSegurancaIncendio = {
 	description: 'Elaboração de projeto de segurança contra incêndio em Belo Horizonte e MG conforme Instruções Técnicas do CBMMG para aprovação e emissão de AVCB.',
 	heading: 'Projeto de Segurança Contra Incêndio',
 	images: [
-		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-01.webp', alt: 'Projeto de segurança contra incêndio em edificação comercial e industrial' },
-		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-02.webp', alt: 'Levantamento de engenharia para segurança contra incêndio' },
-		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-03.webp', alt: 'Sistemas preventivos e aprovação junto ao CBMMG' },
+		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-01.webp', alt: 'Fileira de extintores vermelhos de diferentes tamanhos' },
+		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-02.webp', alt: 'Caixa de hidrante e tubulação vermelha em galpão industrial com estantes' },
+		{ src: '/images/content/marketing/projeto-seguranca-incendio/projeto-seguranca-incendio-03.webp', alt: 'Três pessoas analisam plantas sobre uma mesa com um capacete azul' },
 	],
 	sections: [
 		{

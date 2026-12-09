@@ -7,15 +7,16 @@ export const ltcatEventoEsocial = {
 	description: 'Entenda a relação entre o LTCAT, a Tabela 24 e o evento S-2240 do eSocial (Condições Ambientais do Trabalho) para o PPP eletrônico da sua empresa.',
 	heading: 'LTCAT e o Evento S-2240 do eSocial',
 	images: [
-		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-01.webp', alt: 'LTCAT para envio do evento S-2240 no eSocial' },
-		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-02.webp', alt: 'Análise de agentes nocivos da Tabela 24 do eSocial' },
-		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-03.webp', alt: 'Levantamento ambiental para PPP eletrônico' },
+		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-01.webp', alt: 'Trabalhador com colete segura um capacete ao lado do logotipo do eSocial' },
+		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-02.webp', alt: 'Diagrama antigo relaciona documentos de SST, como PPRA e LTCAT, ao eSocial' },
+		{ src: '/images/content/marketing/ltcat-evento-esocial/ltcat-evento-esocial-03.webp', alt: 'Ilustração de uma rede de pessoas conectadas ao logotipo do eSocial' },
 	],
 	sections: [
 		{
 			heading: 'Qual evento do eSocial exige as informações do LTCAT',
 			paragraphs: [
 				'No eSocial, as informações do Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) são a base técnica para o preenchimento e envio do evento S-2240 (Condições Ambientais do Trabalho - Agentes Nocivos). É por meio desse evento que o Governo Federal alimenta o Perfil Profissiográfico Previdenciário (PPP) em meio eletrônico.',
+				'O diagrama acima é ilustrativo e cita documentos antigos, como o PPRA. Para preencher o S-2240, consulte os registros técnicos aplicáveis e o leiaute vigente do eSocial.',
 				'Transmitir o evento S-2240 sem um LTCAT válido ou informar códigos da Tabela 24 em desacordo com a exposição real pode gerar cobrança retroativa de alíquota adicional do RAT (6%, 9% ou 12%) ou multas por omissão/inexatidão de dados previdenciários.',
 			],
 		},

@@ -3,8 +3,8 @@ import type { MarketingContent } from '../types';
 export const projetoPrevencaoIncendioPanico = {
 	slug: 'projeto-prevencao-incendio-panico',
 	path: '/projeto-prevencao-incendio-panico',
-	title: 'Projeto de Prevenção Contra Incêndio e Pânico (PSCIP) | AJN',
-	description: 'Elaboração de projeto de prevenção contra incêndio e pânico (PSCIP) em BH e MG. Dimensionamento de rotas de fuga, iluminação, alarme, hidrantes e aprovação no CBMMG.',
+	title: 'Projeto de Prevenção Contra Incêndio e Pânico | AJN',
+	description: 'Planejamento de medidas de prevenção contra incêndio e pânico: rotas de fuga, controle de fumaça, sinalização e equipamentos de proteção.',
 	heading: 'Projeto de Prevenção Contra Incêndio e Pânico',
 	images: [
 		{ src: '/images/content/marketing/projeto-prevencao-incendio-panico/projeto-prevencao-incendio-panico-01.webp', alt: 'Projeto de prevenção contra incêndio e pânico' },
@@ -15,14 +15,14 @@ export const projetoPrevencaoIncendioPanico = {
 		{
 			heading: 'Foco na evacuação segura e na prevenção de sinistros',
 			paragraphs: [
-				'Em locais com circulação de colaboradores, moradores ou público externo, o Projeto de Prevenção Contra Incêndio e Pânico (PSCIP) garante que todas as pessoas consigam abandonar a edificação em tempo hábil caso ocorra princípio de incêndio ou falha elétrica.',
+				'O projeto de prevenção contra incêndio e pânico dimensiona medidas como saídas de emergência, iluminação e sinalização para reduzir os riscos e facilitar a evacuação em uma emergência. A proteção também depende da implantação, manutenção e operação dessas medidas.',
 				'A AJN Consultoria e Engenharia elabora o projeto completo em Belo Horizonte e Minas Gerais observando rigorosamente os parâmetros da legislação estadual e das Instruções Técnicas do CBMMG.',
 			],
 		},
 		{
 			heading: 'Elementos técnicos detalhados nas pranchas do projeto',
 			paragraphs: [
-				'Para aprovação sem ressalvas no Corpo de Bombeiros e orientação clara dos instaladores em obra, o projeto especifica:',
+				'De acordo com o uso e as condições da edificação, as pranchas orientam a execução das medidas aplicáveis. O projeto pode especificar:',
 			],
 			lists: [
 				{
@@ -39,7 +39,14 @@ export const projetoPrevencaoIncendioPanico = {
 		{
 			heading: 'Regularização completa junto ao Corpo de Bombeiros',
 			paragraphs: [
-				'Se o seu imóvel foi notificado em fiscalização ou precisa do AVCB para liberação de alvará municipal, nossa equipe realiza o diagnóstico in loco das pendências existentes e conduz tanto a aprovação do projeto quanto o acompanhamento para vistoria final.',
+				'Se o imóvel recebeu uma notificação ou precisa de regularização, a AJN pode avaliar as pendências, elaborar o projeto e orientar a preparação para as etapas aplicáveis. A análise, a vistoria quando exigida e a emissão do AVCB são de competência do CBMMG.',
+				{
+					segments: [
+						'Em Minas Gerais, o projeto pode integrar o Processo de Segurança Contra Incêndio e Pânico (PSCIP), conforme o enquadramento do imóvel. Consulte a ',
+						{ text: 'IT 03 na página de normas técnicas do CBMMG', href: 'https://www.bombeiros.mg.gov.br/normastecnicas' },
+						'.',
+					],
+				},
 				{
 					segments: [
 						'Veja também nossa página sobre ',
