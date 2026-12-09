@@ -2737,7 +2737,7 @@ h3 { font-size: var(--type-h3); font-weight: var(--font-weight-emphasis); letter
 .contact-form__privacy { grid-column: 1 / -1; max-width: 65ch; margin-bottom: .75rem; font-size: .875rem; }
 /* Links editoriais se distinguem sem depender da cor. Não estilizar controles ou navegação. */
 main :is(p, li, blockquote) a:not(:where(
-  nav a, .button, [role="button"], .detail-sidebar a, .service-card a, .blog-card a,
+  nav a, .button, [role="button"], .detail-sidebar a, .blog-sidebar a, .service-card a, .blog-card a,
   .highlight-card a, .home-sector-card a, .ajn-measure__button, .ajn-measure-home__links a
 )) {
   text-decoration-line: underline;
@@ -2765,6 +2765,9 @@ main :is(p, li, blockquote) a:not(:where(nav a, .button, [role="button"])):focus
 .privacy-notice__choices[hidden], .privacy-notice__actions [hidden],
 .privacy-notice:not([hidden]) ~ :is(.whatsapp-float, .social-rail) { display: none !important; }
 :is(.whatsapp-float, .social-rail)[data-contact-obstructed] { visibility: hidden; }
+/* Evita que um ícone flutuante ainda intercepte o clique no quadro em que é ocultado. */
+:is(.whatsapp-float, .social-rail)[data-contact-obstructed],
+:is(.whatsapp-float, .social-rail)[data-contact-obstructed] * { pointer-events: none; }
 .privacy-notice {
   position: fixed; z-index: 1050; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
   bottom: max(8px, env(safe-area-inset-bottom)); max-width: 960px; margin: 0 auto;

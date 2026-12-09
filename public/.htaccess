@@ -36,12 +36,19 @@
 FileETag MTime Size
 <IfModule mod_headers.c>
     <If "%{REQUEST_URI} =~ m#^/scripts/(?:[^/]+/)*[^/]+\.js$#">
+        <IfModule mod_expires.c>
+            ExpiresActive Off
+        </IfModule>
         Header onsuccess unset Cache-Control
         Header always set Cache-Control "public, max-age=0, must-revalidate"
     </If>
-    <If "%{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]{8}(?:_[A-Za-z0-9_-]+)?\.(?:css|js|avif|webp|png|jpe?g|svg|woff2?)$#">
-        Header onsuccess unset Cache-Control
-        Header always set Cache-Control "public, max-age=31536000, immutable"
+    <If "%{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]{8,}(?:_[A-Za-z0-9_-]+)?\.(?:css|js|avif|webp|png|jpe?g|svg|woff2?)$#">
+        <IfModule mod_expires.c>
+            ExpiresActive Off
+        </IfModule>
+        # Only cache successful assets, not a 404 during rollout.
+        Header always unset Cache-Control
+        Header onsuccess set Cache-Control "public, max-age=31536000, immutable"
     </If>
 </IfModule>
 

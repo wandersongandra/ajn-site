@@ -111,9 +111,9 @@ const contactEndpoint = (() => {
 							<small id="contact-phone-help">Use DDD no Brasil ou + e o DDI para outros países.</small>
 						</div>
 						<div class="contact-form__field">
-							<label for="contact-source">Como nos conheceu (opcional)</label>
-							<select id="contact-source" name="como_nos_conheceu">
-								<option value="">Não informado</option>
+							<label for="contact-source">Como nos conheceu <span aria-hidden="true">*</span></label>
+							<select id="contact-source" name="como_nos_conheceu" required>
+								<option value="">Selecione</option>
 								<option>Busca do Google</option>
 								<option>Outros Buscadores</option>
 								<option>Indicação</option>

@@ -1,9 +1,8 @@
 # Contrato do endpoint de contato
 
 A build de produção define um endpoint público por `PUBLIC_CONTACT_ENDPOINT`.
-Seu receptor não está implementado neste repositório. A aceitação de
-`como_nos_conheceu` omitido ainda precisa ser confirmada com o responsável
-pelo receptor, em teste controlado de homologação antes do deploy.
+Seu receptor não está implementado neste repositório. Tornar
+`como_nos_conheceu` opcional depende de atualização coordenada com o receptor.
 
 O Astro só renderiza o formulário quando `PUBLIC_CONTACT_ENDPOINT` contém uma
 URL HTTPS sem usuário ou senha. Sem essa variável, `/contato` mantém os canais
@@ -49,7 +48,7 @@ fluxo que cria `submission_id` e envia `FormData` explicitamente.
 | `nome` | sim | texto; o servidor deve limitar tamanho e normalizar espaços |
 | `email` | sim | e-mail válido; máximo recomendado de 254 caracteres |
 | `telefone` | sim | texto; validar DDD e 10 ou 11 dígitos no Brasil ou número internacional com +DDI; não confiar na validação do navegador |
-| `como_nos_conheceu` | não | omitido pelo formulário quando em branco; se informado, validar contra a lista aprovada |
+| `como_nos_conheceu` | sim | valor deve pertencer à lista aprovada pelo receptor |
 | `mensagem` | sim | máximo de 4.000 caracteres no cliente e no servidor |
 | `anexo` | não | um arquivo; máximo de 5 MB; inspeção server-side obrigatória |
 | `website` | não | honeypot; qualquer valor deve ser rejeitado ou descartado sem envio |
@@ -58,7 +57,7 @@ fluxo que cria `submission_id` e envia `FormData` explicitamente.
 ## Critério de ativação
 
 Antes de publicar alterações do formulário na Hostinger, testar em ambiente
-de homologação: aceitação sem `como_nos_conheceu`, validação de campos, anexo permitido e rejeitado,
+de homologação: validação da origem obrigatória e dos demais campos, anexo permitido e rejeitado,
 honeypot, limite de abuso, CORS, respostas `2xx/4xx/429/5xx`, destino da
 mensagem, retenção e remoção. Não usar uma caixa de e-mail ou webhook inventado
 como endpoint de produção.

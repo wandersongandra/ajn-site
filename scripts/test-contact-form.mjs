@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const code = await readFile('public/scripts/contact-form.js', 'utf8');
 
-function setup({ responseOk = true, responseStatus, file = null, endpoint = 'https://forms.example.test/contact', honeypotValue = '', phoneValue = '31999999999', sourceValue = 'Busca do Google', pendingFetch = false, fakeTimeout = false } = {}) {
+function setup({ responseOk = true, responseStatus, file = null, endpoint = 'https://forms.example.test/contact', honeypotValue = '', phoneValue = '31999999999', sourceValue = 'Busca do Google', firstInvalid = 'como_nos_conheceu', pendingFetch = false, fakeTimeout = false } = {}) {
   const handlers = {};
   const calls = [];
   let resolveFetch;
@@ -25,11 +25,16 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
     setCustomValidity(message) { this.error = message; },
     reportValidity() { this.reported = true; },
   };
+  const source = {
+    name: 'como_nos_conheceu', type: 'select-one', value: sourceValue, disabled: false, focused: false,
+    addEventListener(event, fn) { handlers['source:' + event] = fn; },
+    focus() { this.focused = true; },
+  };
   const controls = [
     { name: 'nome', type: 'text', value: 'Pessoa', disabled: false },
     { name: 'email', type: 'email', value: 'pessoa@example.test', disabled: false },
     phone,
-    { name: 'como_nos_conheceu', type: 'select-one', value: sourceValue, disabled: false },
+    source,
     attachment,
     { name: 'mensagem', type: 'textarea', value: 'Mensagem de teste', disabled: false },
   ];
@@ -44,6 +49,8 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
       if (selector === 'input[type="file"]') return attachment;
       if (selector === 'input[name="website"]') return honeypot;
       if (selector === 'input[name="telefone"]') return phone;
+      if (selector === 'select[name="como_nos_conheceu"]') return source;
+      if (selector === ':invalid') return controls.find(control => control.name === firstInvalid) ?? null;
       return null;
     },
     querySelectorAll(selector) {
@@ -51,7 +58,11 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
     },
     setAttribute(name, value) { this[name] = value; },
     removeAttribute(name) { delete this[name]; },
-    reset() { this.wasReset = true; },
+    reset() {
+      this.wasReset = true;
+      controls.forEach((control) => { control.value = ''; });
+      attachment.files = [];
+    },
   };
   const document = {
     querySelectorAll() { return [form]; },
@@ -95,6 +106,8 @@ function setup({ responseOk = true, responseStatus, file = null, endpoint = 'htt
     form,
     honeypot,
     phone,
+    source,
+    controls,
     resolveFetch: (value = { ok: responseOk }) => resolveFetch?.(value),
     triggerTimeout: () => timeoutCallback?.(),
     rejectFetch,
@@ -228,12 +241,66 @@ test('reutiliza o identificador ao repetir o mesmo envio após timeout', async (
   await second;
 });
 
-test('aceita 204 sem origem de contato e não promete entrega de e-mail', async () => {
-  const state = setup({ responseStatus: 204, sourceValue: '' });
+test('não chama fetch e orienta a selecionar a origem de contato quando ela está vazia', async () => {
+  const state = setup({ sourceValue: '' });
   await state.handlers.submit({ preventDefault() {} });
+  assert.equal(state.calls.length, 0);
+  assert.equal(state.form.wasReset, undefined);
+  assert.equal(state.status.dataset.state, 'error');
+  assert.equal(state.status.textContent, 'Selecione como você conheceu a AJN.');
+  assert.equal(state.source.focused, true);
+});
+
+test('exibe a orientação de origem vazia quando ela é o primeiro campo inválido', () => {
+  const state = setup({ sourceValue: '' });
+  state.handlers['source:invalid']();
+  assert.equal(state.calls.length, 0);
+  assert.equal(state.status.dataset.state, 'error');
+  assert.equal(state.status.textContent, 'Selecione como você conheceu a AJN.');
+});
+
+test('não sobrescreve o status de outro campo inválido antes da origem', () => {
+  const state = setup({ sourceValue: '', firstInvalid: 'nome' });
+  state.status.textContent = 'Informe seu nome.';
+  state.status.dataset.state = 'error';
+  state.handlers['source:invalid']();
+  assert.equal(state.calls.length, 0);
+  assert.equal(state.status.textContent, 'Informe seu nome.');
+  assert.equal(state.status.dataset.state, 'error');
+});
+
+test('limpa a orientação de origem vazia assim que uma opção válida é selecionada', () => {
+  const state = setup({ sourceValue: '' });
+  state.handlers['source:invalid']();
+  assert.equal(state.status.textContent, 'Selecione como você conheceu a AJN.');
+  state.source.value = 'Indicação';
+  state.handlers['source:change']();
+  assert.equal(state.calls.length, 0);
+  assert.equal(state.status.textContent, '');
+  assert.equal(Object.hasOwn(state.status.dataset, 'state'), false);
+});
+
+test('selecionar uma opção de origem não apaga outro erro do formulário', () => {
+  const state = setup({ sourceValue: '' });
+  state.status.textContent = 'Informe seu telefone.';
+  state.status.dataset.state = 'error';
+  state.source.value = 'Indicação';
+  state.handlers['source:change']();
+  assert.equal(state.calls.length, 0);
+  assert.equal(state.status.textContent, 'Informe seu telefone.');
+  assert.equal(state.status.dataset.state, 'error');
+});
+
+test('envia origem selecionada, limpa os campos no 204 e não promete entrega de e-mail', async () => {
+  const state = setup({ responseStatus: 204, sourceValue: 'Indicação', file: { name: 'memorial.pdf', size: 1 } });
+  await state.handlers.submit({ preventDefault() {} });
+  assert.deepEqual(state.calls.map(([type]) => type), ['fetch', 'event']);
   const body = state.calls[0][2].body;
-  assert.equal(body.get('como_nos_conheceu'), null);
+  assert.equal(body.get('como_nos_conheceu'), 'Indicação');
   assert.equal(state.form.wasReset, true);
+  assert.ok(state.controls.every((control) => control.value === ''));
+  assert.deepEqual(state.controls.find((control) => control.name === 'anexo').files, []);
+  assert.equal(state.status.dataset.state, 'success');
   assert.equal(state.status.textContent, 'Solicitação recebida para retorno pelos canais informados.');
 });
 

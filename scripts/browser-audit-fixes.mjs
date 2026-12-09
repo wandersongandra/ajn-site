@@ -257,7 +257,7 @@ try {
       await load('/contato/');
       if (await page.locator('[data-contact-form]').count()) {
         const source = page.locator('#contact-source');
-        check(await source.evaluate(e => !e.required && e.value === ''), 'Lead source remains optional');
+        check(await source.evaluate(e => e.required && e.value === '' && e.validity.valueMissing), 'Lead source requires an explicit selection');
         check(await page.locator('#contact-email').evaluate(e => parseFloat(getComputedStyle(e).fontSize) >= 16), '16px on mobile contact input');
         check(await page.locator('.contact-form__privacy a').evaluate(e => getComputedStyle(e).textDecorationLine.includes('underline')), 'Privacy link is visually distinct');
       }

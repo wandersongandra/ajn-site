@@ -52,17 +52,38 @@
     const submit = form.querySelector('button[type="submit"]');
     const attachment = form.querySelector('input[type="file"]');
     const phone = form.querySelector('input[name="telefone"]');
+    const source = form.querySelector('select[name="como_nos_conheceu"]');
     let submitting = false;
     let retrySubmissionId = '';
     let retrySnapshot = '';
 
-    if (!status || !submit || !phone) return;
+    if (!status || !submit || !phone || !source) return;
     submit.disabled = false;
     phone.addEventListener('input', () => phone.setCustomValidity(''));
+    const sourceErrorMessage = 'Selecione como você conheceu a AJN.';
+    const showSourceError = () => {
+      status.textContent = sourceErrorMessage;
+      status.dataset.state = 'error';
+    };
+    source.addEventListener('invalid', () => {
+      if (!source.value && form.querySelector(':invalid') === source) showSourceError();
+    });
+    source.addEventListener('change', () => {
+      if (source.value && status.dataset.state === 'error' && status.textContent === sourceErrorMessage) {
+        status.textContent = '';
+        delete status.dataset.state;
+      }
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (submitting || !form.checkValidity()) return;
+      if (submitting) return;
+      if (!source.value) {
+        showSourceError();
+        source.focus();
+        return;
+      }
+      if (!form.checkValidity()) return;
 
       const honeypot = form.querySelector('input[name="website"]');
       if (honeypot?.value) {
@@ -92,7 +113,6 @@
       }
 
       const formData = new FormData(form);
-      if (formData.get('como_nos_conheceu') === '') formData.delete('como_nos_conheceu');
       const submissionSnapshot = [...form.querySelectorAll('input, textarea, select')]
         .map((control) => `${control.name}\u0000${control.type === 'file'
           ? [...(control.files || [])].map((file) => `${file.name}:${file.size}:${file.lastModified || 0}`).join(',')

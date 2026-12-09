@@ -40,16 +40,27 @@ check(/RewriteRule \^ https:\/\/ajnengenharia\.com\.br%\{REQUEST_URI\} \[R=301,L
 	'O redirecionamento de www para o host canônico deve ser permanente após homologação.');
 
 // Interpret the actual Apache path predicates instead of merely searching for TTLs.
-const rules = [...config.matchAll(/<If "%\{REQUEST_URI\} =~ m#([^#]+)#">([\s\S]*?)<\/If>/g)].map(([, pattern, block]) => ({
-	matches: new RegExp(pattern), policy: block.match(/Header always set Cache-Control "([^"]+)"/)?.[1],
-	resets: /Header onsuccess unset Cache-Control/.test(block),
-}));
+const rules = [...config.matchAll(/<If "%\{REQUEST_URI\} =~ m#([^#]+)#">([\s\S]*?)<\/If>/g)].map(([, pattern, block]) => {
+	const [, table, policy] = block.match(/Header (always|onsuccess) set Cache-Control "([^"]+)"/) ?? [];
+	const otherTable = table === 'always' ? 'onsuccess' : 'always';
+	return {
+		matches: new RegExp(pattern), policy, table,
+		resets: block.includes('Header ' + otherTable + ' unset Cache-Control'),
+		disablesExpires: /<IfModule mod_expires\.c>\s*ExpiresActive Off\s*<\/IfModule>/.test(block),
+	};
+});
 check(rules.length === 2 && rules.every(rule => rule.resets), 'Cabeçalhos de cache devem ter exatamente dois escopos explícitos.');
+check(rules.every(rule => rule.disablesExpires), 'As políticas explícitas de cache devem desativar Expires herdado.');
 check((config.match(/^\s*Header [^\r\n]*set Cache-Control "/gm) ?? []).length === 2, 'Não aplicar cache longo fora das regras segmentadas.');
 check(/^FileETag MTime Size$/m.test(config), 'Scripts revalidados precisam de ETag.');
 const cacheFor = path => rules.filter(rule => rule.matches.test(path)).map(rule => rule.policy).join('|');
 const revalidate = 'public, max-age=0, must-revalidate';
 const immutable = 'public, max-age=31536000, immutable';
+check(rules.find(rule => rule.policy === immutable)?.table === 'onsuccess',
+	'Cache imutável só pode ser aplicado a assets válidos, nunca às respostas de erro.');
+for (const p of ['/_astro/index.AbCd1234.css', '/_astro/index.AbCd1234Ef56.css']) {
+	check(cacheFor(p) === immutable, 'Asset com fingerprint válido deve receber cache imutável: ' + p);
+}
 for (const p of ['/index.html', '/', '/contato/', '/scripts/plain.css', '/_astro/main.css', '/_astro/index.abcdefgh.html', '/images/exemplo.AbCd1234.webp']) {
 	check(cacheFor(p) === '', 'Esta URL não deve receber cache imutável nem regra de scripts: ' + p);
 }
