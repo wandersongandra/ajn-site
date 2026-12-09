@@ -41,7 +41,8 @@ export const blogElaboracaoDePgrEPcmsoConformidadeESegurancaNoTrabalho = {
     "heading": "Rotina prática de integração",
     "paragraphs": [
       "Comece com o levantamento das funções, atividades, ambientes, agentes e grupos de trabalhadores expostos. Relacione esses dados ao inventário do PGR e forneça à coordenação médica as informações necessárias ao PCMSO. Depois, acompanhe o plano de ação, as mudanças no ambiente e os sinais de agravos relacionados ao trabalho.",
-      "Quando houver alteração de processo ou exposição, não espere uma data fixa para analisar se os documentos e as medidas precisam ser atualizados."
+      "Quando houver alteração de processo ou exposição, não espere uma data fixa para analisar se os documentos e as medidas precisam ser atualizados.",
+      { segments: ['Para contratar os dois trabalhos juntos, veja como solicitar a ', { text: 'elaboração conjunta de PGR e PCMSO', href: '/elaboracao-pgr-pcmso/' }, '.'] }
     ]
   },
   {

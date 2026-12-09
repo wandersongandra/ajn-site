@@ -67,7 +67,7 @@ check(!homeHtml.includes('class="hero__controls"'), 'Decorative hero arrows unex
 const heroStart = html.indexOf('class="hero"');
 const heroEnd = html.indexOf('</section>', heroStart);
 const heroMarkup = html.slice(heroStart, heroEnd);
-check(/href="\/contato\/">Solicitar atendimento/.test(heroMarkup), 'Hero primary CTA does not target /contato');
+check(/href="\/contato\/"[^>]*>Formulário/.test(heroMarkup), 'Hero primary CTA does not target /contato');
 check(/href="\/servicos\/">Conhecer os serviços/.test(heroMarkup), 'Hero secondary CTA missing');
 // O processo é a última seção; o footer global continua com contato.
 const workflowStart = html.indexOf('class="differentials section"');

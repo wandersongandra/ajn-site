@@ -1,0 +1,23 @@
+---
+import type { getSstQuote } from '../utils/sst-quote';
+
+interface Props {
+	quote?: ReturnType<typeof getSstQuote>;
+}
+const { quote } = Astro.props;
+---
+
+{quote ? (
+	<div class="service-early-cta service-early-cta--contextual" role="group" aria-label="Canais para solicitar orçamento">
+		<a class="button" href={quote.href} target="_blank" rel="noopener noreferrer"
+			aria-label={`WhatsApp: ${quote.label}`}
+			data-contact-channel="whatsapp" data-contact-placement="hero_primary" data-contact-service={quote.serviceId}>WhatsApp</a>
+		<a class="button button--outline" href="/contato/"
+			aria-label={`Formulário: ${quote.label}`}
+			data-contact-channel="contact_form_nav" data-contact-placement="hero_secondary" data-contact-service={quote.serviceId}>Formulário</a>
+	</div>
+) : (
+	<p class="service-early-cta">
+		<a class="button" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="hero_primary" data-contact-service="geral">Solicitar orçamento</a>
+	</p>
+)}

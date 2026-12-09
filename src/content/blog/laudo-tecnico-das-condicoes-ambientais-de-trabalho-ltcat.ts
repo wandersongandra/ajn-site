@@ -29,7 +29,8 @@ export const blogLaudoTecnicoDasCondicoesAmbientaisDeTrabalhoLtcat = {
     "heading": "Para que serve o LTCAT",
     "paragraphs": [
       "O Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) é um documento de finalidade previdenciária. Ele fundamenta a análise de exposição a agentes nocivos relevante para o reconhecimento de tempo especial, conforme o art. 58 da Lei nº 8.213/1991. Não é sinônimo de PGR, PCMSO, laudo de insalubridade ou laudo de periculosidade.",
-      "A elaboração deve refletir ambientes, atividades, agentes e condições reais de exposição. Informações sobre medidas de proteção e sua efetividade precisam ter base técnica documentada."
+      "A elaboração deve refletir ambientes, atividades, agentes e condições reais de exposição. Informações sobre medidas de proteção e sua efetividade precisam ter base técnica documentada.",
+      { segments: ['Se sua empresa precisa elaborar ou revisar o laudo, veja as ', { text: 'etapas de emissão do LTCAT', href: '/emissao-ltcat/' }, '.'] }
     ]
   },
   {

@@ -1,4 +1,5 @@
 ---
+import { functionalScript } from '../utils/functional-script';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -124,23 +125,23 @@ const websiteSchema = {
 		<Header />
 		<aside id="ajn-privacy-notice" class="privacy-notice" aria-labelledby="ajn-privacy-title" aria-describedby="ajn-privacy-description" data-ga4-id={ga4MeasurementId} hidden>
 			<div class="privacy-notice__copy">
-				<h2 id="ajn-privacy-title">Suas preferências de privacidade</h2>
-				<p id="ajn-privacy-description">Se você aceitar, o Google Analytics 4 medirá visitas e interações, sem enviar dados do formulário. <a href="/politica-de-cookies/">Política de cookies</a>.</p>
+				<h2 id="ajn-privacy-title">Preferências de privacidade</h2>
+				<p id="ajn-privacy-description">O Google Analytics só mede interações se você aceitar. Não inclui dados do formulário. <a href="/politica-de-cookies/">Política de cookies</a>.</p>
 				<div class="privacy-notice__choices" data-privacy-options hidden>
 					<label class="privacy-notice__choice"><input type="checkbox" checked disabled /> <span><strong>Necessários:</strong> recursos indispensáveis ao funcionamento do site.</span></label>
 					<label class="privacy-notice__choice"><input type="checkbox" data-privacy-analytics /> <span><strong>Análise de audiência (opcional):</strong> mede páginas visitadas, origem aproximada, cliques e confirmações do serviço de envio. Não inclui nome, e-mail, telefone, mensagem ou anexo.</span></label>
 				</div>
 			</div>
 			<div class="privacy-notice__actions">
-				<button type="button" class="privacy-notice__secondary" data-privacy-customize>Personalizar</button>
-				<button type="button" class="privacy-notice__secondary" data-privacy-reject>Rejeitar opcionais</button>
+				<button type="button" data-privacy-customize>Personalizar</button>
+				<button type="button" data-privacy-reject>Rejeitar opcionais</button>
 				<button type="button" data-privacy-accept>Aceitar análise</button>
 				<button type="button" data-privacy-save hidden>Salvar preferências</button>
 			</div>
 		</aside>
 		<main id="conteudo-principal" tabindex="-1"><slot /></main>
 		<Footer />
-		<script is:inline src="/scripts/privacy-notice.js" defer></script>
+		<script is:inline src={functionalScript('privacy-notice')} defer></script>
 		<SocialFloat />
 	</body>
 </html>

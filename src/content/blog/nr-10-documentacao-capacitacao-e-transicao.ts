@@ -24,7 +24,7 @@ export const blogNr10DocumentacaoCapacitacaoETransicao = {
       'Procedimentos devem explicar sequência de trabalho, responsabilidades, riscos, bloqueio e sinalização quando aplicáveis, ferramentas, equipamentos e resposta a emergências. A capacitação precisa ser compatível com as atividades e com os requisitos específicos da NR-10; um certificado isolado não comprova autorização ou condição segura para qualquer tarefa.'
     ] },
     { heading: 'A nova redação tem vigência futura', paragraphs: [
-      'Em agosto de 2026, o Ministério do Trabalho e Emprego publicou a Portaria MTE nº 737/2026 com nova redação para a NR-10. A página oficial informa entrada em vigor em 1º de junho de 2027 e prevê prazo específico para instalações existentes.',
+      'A Portaria MTE nº 737, de 29 de maio de 2026, foi publicada no Diário Oficial da União em 1º de junho de 2026. A nova redação da NR-10 entra em vigor em 1º de junho de 2027, ressalvado o prazo específico para instalações elétricas existentes.',
       'Até essa data, consulte a redação vigente e acompanhe a transição. As organizações podem inventariar documentos, instalações, procedimentos e capacitações para identificar diferenças, mas não devem aplicar antecipadamente requisitos futuros como se já estivessem em vigor nem ignorar regras atuais.'
     ] },
     { heading: 'Perguntas frequentes', paragraphs: [

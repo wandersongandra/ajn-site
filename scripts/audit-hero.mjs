@@ -24,9 +24,12 @@ check(/PGR, PCMSO, ASOs, eSocial, inspeções e projetos técnicos para empresas
 check(!section.includes('Conte com a AJN para avaliar a demanda'),
 	'Copy genérica antiga não pode retornar.');
 
-const links = [...section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)].map(match => match[1]);
-check(links.length === 2 && links.includes('/contato/') && links.includes('/servicos/'),
-	'Hero deve oferecer apenas contato e catálogo; sem CTAs duplicados.');
+const anchors = [...section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)];
+check(anchors.length === 3 &&
+	anchors[0][1] === '/contato/' && anchors[0][0].includes('data-contact-channel="contact_form_nav"') &&
+	/^https:\/\/wa\.me\//.test(anchors[1][1]) && anchors[1][0].includes('rel="noopener noreferrer"') &&
+	anchors[2][1] === '/servicos/',
+	'Hero deve oferecer formulário, WhatsApp e catálogo sem duplicar CTAs.');
 const aside = section.match(/<aside\b[^>]*class="hero__panel"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
 check(Boolean(aside) && aside.includes('aria-label="Principais frentes de atendimento da AJN"'),
 	'Painel de serviços deve ter um rótulo acessível.');

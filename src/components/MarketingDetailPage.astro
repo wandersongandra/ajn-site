@@ -1,6 +1,8 @@
 ---
 import ContentSections from './ContentSections.astro';
 import PageShell from './PageShell.astro';
+import QuoteActions from './QuoteActions.astro';
+import { getSstQuote } from '../utils/sst-quote';
 import type { MarketingContent } from '../content/types';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const quote = getSstQuote(page.path);
 const seo = getMarketingSeo(page);
 // Dimensões reais de cada imagem: a galeria mantém a proporção original (sem cortes) e evita deslocamento de layout.
 const galleryImages = await Promise.all(page.images.map(async (image) => {
@@ -51,7 +54,7 @@ const serviceSchema = {
 <PageShell heading={heading}>
 	<div class="detail-layout">
 		<div class="detail-layout__main reading-surface">
-			<p class="service-early-cta"><a class="button" href="/contato/">Solicitar orçamento</a></p>
+			<QuoteActions quote={quote} />
 			<div class="content-gallery">
 				{galleryImages.map((image, index) => (
 					<a href={image.src} style={`--ar: ${(image.width / image.height).toFixed(3)}`}>
@@ -69,11 +72,13 @@ const serviceSchema = {
 			</div>
 			<p class="gallery-note">Clique nas imagens para ampliar</p>
 			<ContentSections sections={page.sections} formatHeading={normalizeKeywordTerms} />
-			<p class="page-cta"><a class="button" href="/contato/">Falar com a AJN</a></p>
+			<p class="page-cta">{quote ? (
+				<a class="button" href={quote.href} target="_blank" rel="noopener noreferrer" data-contact-channel="whatsapp" data-contact-placement="service_footer" data-contact-service={quote.serviceId}>{quote.label} pelo WhatsApp</a>
+			) : <a class="button" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="service_footer" data-contact-service="geral">Falar com a AJN</a>}</p>
 		</div>
 		<aside class="detail-sidebar" aria-label="Navegação relacionada">
 			<p class="detail-sidebar__eyebrow">AJN Consultoria e Engenharia</p>
-			<a class="detail-sidebar__cta" href="/contato/">Solicite um orçamento</a>
+			<a class="detail-sidebar__cta" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="service_sidebar" data-contact-service={quote?.serviceId ?? 'geral'}>{quote ? 'Pedir orçamento pelo formulário' : 'Solicite um orçamento'}</a>
 			<h2>Explore</h2>
 			<ul>
 				<li><a href="/servicos/">Nossos serviços</a></li>
@@ -85,7 +90,7 @@ const serviceSchema = {
 				<li><a href="/blog/">Conteúdo técnico</a></li>
 				<li><a href="/mapa-site/">Mapa do site</a></li>
 			</ul>
-			<a class="detail-sidebar__all" href="/contato/">Entrar em contato →</a>
+			<a class="detail-sidebar__all" href="/contato/" data-contact-channel="contact_form_nav" data-contact-placement="service_sidebar" data-contact-service={quote?.serviceId ?? 'geral'}>Entrar em contato →</a>
 		</aside>
 	</div>
 </PageShell>

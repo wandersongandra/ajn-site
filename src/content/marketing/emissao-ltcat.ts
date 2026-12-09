@@ -11,6 +11,13 @@ export const emissaoLtcat = {
   ],
   sections: [
     {
+      heading: 'Emissão de LTCAT para empresas em Belo Horizonte',
+      paragraphs: [
+        'A AJN avalia o escopo de emissão ou revisão do laudo a partir das unidades, funções e condições de exposição que precisam ser analisadas. A proposta deve identificar as etapas, os levantamentos previstos e o responsável pela emissão.',
+        { segments: ['Para preparar a contratação, consulte o ', { text: 'guia de orçamento de LTCAT', href: '/orcamento-ltcat/' }, '.'] },
+      ],
+    },
+    {
       heading: 'Para que serve o LTCAT?',
       paragraphs: [
         'O Laudo Técnico das Condições Ambientais do Trabalho (LTCAT) é um documento de finalidade previdenciária. Ele fundamenta as informações sobre a exposição a agentes nocivos relevantes à análise das condições de trabalho.',
@@ -47,6 +54,7 @@ export const emissaoLtcat = {
       heading: 'Avalie a emissão do LTCAT com a AJN',
       paragraphs: [
         'Descreva o estabelecimento, as atividades e a documentação disponível. Com essas informações, verificamos as condições de atendimento e os levantamentos previstos na proposta.',
+        { segments: ['Se forem necessárias avaliações complementares, entenda como são planejadas as ', { text: 'medições ocupacionais', href: '/medicoes-ambientais-ocupacionais/' }, '.'] },
         { segments: ['Para solicitar uma avaliação, ', { text: 'fale com a AJN', href: '/contato/' }, '.'] },
         { segments: ['Referência legal: ', { text: 'Lei nº 8.213/1991, art. 58', href: 'https://www.planalto.gov.br/ccivil_03/leis/l8213compilado.htm' }, '.'] },
       ],

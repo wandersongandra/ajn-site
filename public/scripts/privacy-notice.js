@@ -6,6 +6,23 @@
   const notice = document.getElementById('ajn-privacy-notice');
   if (!notice) return;
   const id = /^G-[A-Z0-9]{6,20}$/.test(notice.dataset.ga4Id || '') ? notice.dataset.ga4Id : '';
+  const channels = new Set(['whatsapp', 'phone', 'email', 'contact_form_nav']);
+  const placements = new Set([
+    'hero_primary', 'hero_secondary', 'service_footer', 'service_sidebar',
+    'floating_button', 'social_rail', 'site_footer', 'contact_header', 'contact_info', 'contact_footer',
+  ]);
+  const serviceIds = new Set(['geral', 'pgr', 'pgr_pcmso', 'ltcat', 'pcmso']);
+
+  // O caminho canônico é dado estático do build, não a URL/referrer do visitante.
+  const pagePath = (() => {
+    try {
+      const url = new URL(document.querySelector('link[rel="canonical"]')?.getAttribute('href'));
+      const path = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') + '/';
+      return url.protocol === 'https:' && /^\/(?:[a-z0-9-]+\/)*$/.test(path) ? path : '';
+    } catch {
+      return '';
+    }
+  })();
   const options = notice.querySelector('[data-privacy-options]');
   const checkbox = notice.querySelector('[data-privacy-analytics]');
   const accept = notice.querySelector('[data-privacy-accept]');
@@ -18,6 +35,41 @@
   let chosen = null;
   let returnFocus = null;
   let preferencesOpen = false;
+
+  // Após a escolha, preserve a área de clique de CTAs e campos enquanto a página rola.
+  // Ocultar com visibility mantém a caixa do atalho disponível para a próxima medição.
+  function protectContactTargets() {
+    const floats = [...(document.querySelectorAll?.('.whatsapp-float, .social-rail') ?? [])];
+    if (!floats.length || typeof window.requestAnimationFrame !== 'function') return;
+    const targets = document.querySelectorAll(
+      'main :is(a[data-contact-channel], a.button, .contact-form input:not([hidden]), .contact-form select, .contact-form textarea, .contact-form button), footer :is([data-contact-channel], [data-privacy-open])'
+    );
+    let frame = 0;
+    function schedule() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (!notice.hidden) return;
+        const obstacles = Array.from(targets, element => element.getBoundingClientRect())
+          .filter(rect => rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0);
+        const geometry = floats.map(element => element.getBoundingClientRect());
+        floats.forEach((element, index) => {
+          const box = geometry[index];
+          const overlaps = box.width > 0 && box.height > 0 && obstacles.some(rect =>
+            box.left < rect.right + 4 && box.right > rect.left - 4 &&
+            box.top < rect.bottom + 4 && box.bottom > rect.top - 4
+          );
+          element.toggleAttribute('data-contact-obstructed', overlaps);
+        });
+      });
+    }
+    window.addEventListener('scroll', schedule, { passive: true, capture: true });
+    window.addEventListener('resize', schedule);
+    document.addEventListener('focusin', schedule);
+    new MutationObserver(schedule).observe(notice, { attributeFilter: ['hidden'] });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(schedule).observe(document.body);
+    schedule();
+  }
 
   function getChoice() {
     try {
@@ -44,7 +96,7 @@
     }
   }
   function loadAnalytics() {
-    if (loaded || !id || !enabled) return;
+    if (loaded || !id || !enabled || !pagePath) return;
     loaded = true;
     window['ga-disable-' + id] = false;
     window.dataLayer = window.dataLayer || [];
@@ -54,7 +106,10 @@
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      send_page_view: true
+      page_location: pagePath,
+      page_referrer: '',
+      ignore_referrer: true,
+      send_page_view: false
     });
     const tag = document.createElement('script');
     tag.async = true;
@@ -122,6 +177,7 @@
     if (active && active !== document.body && active !== document.documentElement) return;
     reject?.focus({ preventScroll: true });
   }
+  protectContactTargets();
   const stored = getChoice();
   if (stored === null) {
     notice.hidden = false;
@@ -152,7 +208,7 @@
     if (!enabled || !loaded || !id || window['ga-disable-' + id] === true ||
         typeof window.gtag !== 'function') return;
     window.gtag('event', 'contact_form_submit', {
-      page_path: window.location.pathname || '/',
+      page_path: pagePath,
     });
   });
 
@@ -162,17 +218,14 @@
     if (!enabled || !loaded || !id || window['ga-disable-' + id] === true ||
         typeof window.gtag !== 'function') return;
     const target = event.target;
-    const anchor = target?.closest?.('a[href]') ?? target?.parentElement?.closest?.('a[href]');
-    if (!anchor) return;
-    const href = anchor.getAttribute('href') || '';
-    const channel = /^https:\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)(?:\/|$)/i.test(href)
-      ? 'whatsapp'
-      : /^tel:/i.test(href) ? 'phone'
-      : /^mailto:/i.test(href) ? 'email' : '';
-    if (!channel) return;
+    const anchor = target?.closest?.('a[data-contact-channel]') ?? target?.parentElement?.closest?.('a[data-contact-channel]');
+    const { contactChannel: channel, contactPlacement: placement, contactService: serviceId } = anchor?.dataset ?? {};
+    if (!channels.has(channel) || !placements.has(placement) || !serviceIds.has(serviceId)) return;
     window.gtag('event', 'contact_channel_click', {
       channel,
-      page_path: window.location.pathname || '/',
+      placement,
+      service_id: serviceId,
+      page_path: pagePath,
     });
   });
 

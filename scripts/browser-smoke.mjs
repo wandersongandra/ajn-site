@@ -172,8 +172,8 @@ for (const scenario of scenarios) {
 					`Reduced-motion hero animation not disabled at ${width}px`);
 			} else {
 				assert(motion.enabled && !motion.saver, `Default motion class state at ${width}px`);
-				assert(motion.animations.some(({ name, duration }) => name === 'hero-rise' && duration !== '0s') && motion.backgroundAnimation === 'ajn-hero-image-enter',
-					`Default hero animation not enabled at ${width}px`);
+				assert(motion.animations.every(({ name }) => name === 'none') && motion.backgroundAnimation === 'ajn-hero-image-enter',
+					`Only the decorative hero background may animate at ${width}px`);
 			}
 			const preload = page.locator('link[rel="preload"][as="image"][fetchpriority="high"]');
 			assert(await preload.count() === 1, `Critical hero image preload missing at ${width}px`);

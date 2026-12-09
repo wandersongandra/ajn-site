@@ -9,7 +9,7 @@ const expected = {
 	'/preco-pcmso': 'Orçamento de PCMSO para empresas | AJN',
 	'/orcamento-pcmso': 'Orçamento de PCMSO em Belo Horizonte | AJN',
 	'/projeto-prevencao-combate-incendio': 'Projeto de prevenção contra incêndio: orientação | AJN',
-	'/elaboracao-pgr': 'Elaboração de PGR e gestão de riscos ocupacionais | AJN',
+	'/elaboracao-pgr': 'Elaboração e revisão de PGR em Belo Horizonte | AJN',
 };
 
 const titles = [];

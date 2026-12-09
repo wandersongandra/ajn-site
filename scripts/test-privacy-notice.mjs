@@ -12,8 +12,8 @@ const now = 1700000000000;
 
 test('disclosure informa o evento do formulário e limita os dados enviados', () => {
   const firstLayer = baseLayout.match(/<p id="ajn-privacy-description">(.*?)<\/p>/)?.[1] ?? '';
-  assert.match(firstLayer, /Se você aceitar, o Google Analytics 4/);
-  assert.match(firstLayer, /sem enviar dados do formulário/);
+  assert.match(firstLayer, /Google Analytics .*só mede .*se você aceitar|Google Analytics só mede .*se você aceitar/);
+  assert.match(firstLayer, /Não inclui dados do formulário/);
   assert.match(firstLayer, /href="\/politica-de-cookies\/"/);
   assert.match(baseLayout, /Não inclui nome, e-mail, telefone, mensagem ou anexo/);
   for (const source of [cookiesPolicy, privacyPolicy]) {
@@ -26,7 +26,7 @@ test('disclosure informa o evento do formulário e limita os dados enviados', ()
   }
 });
 
-function setup({ id = '', choice = null, blocked = false } = {}) {
+function setup({ id = '', choice = null, blocked = false, canonical = 'https://ajnengenharia.com.br/contato' } = {}) {
   const map = new Map();
   if (choice !== null) map.set(key, JSON.stringify({ version: 2, ga4Id: id, analytics: choice, at: now - 1000 }));
   const handlers = {};
@@ -45,7 +45,10 @@ function setup({ id = '', choice = null, blocked = false } = {}) {
   const head = { appendChild(tag) { inserted.push(tag); } };
   const document = {
     head, getElementById(id) { return id === 'ajn-privacy-notice' ? notice : id === 'conteudo-principal' ? main : null; },
-    querySelector(selector) { return selector === 'main' ? main : null; },
+    querySelector(selector) {
+      if (selector === 'link[rel="canonical"]') return canonical ? { getAttribute() { return canonical; } } : null;
+      return selector === 'main' ? main : null;
+    },
     querySelectorAll() { return links; },
     addEventListener(type, listener) { handlers['document:' + type] = listener; },
     createElement() { return { async: false, src: '' }; },
@@ -57,10 +60,10 @@ function setup({ id = '', choice = null, blocked = false } = {}) {
   const windowHandlers = {};
   const window = {
     localStorage: storage,
-    location: { hostname:'ajnengenharia.com.br', pathname:'/contato/', reloaded:false, reload(){this.reloaded=true;} },
+    location: { hostname:'ajnengenharia.com.br', pathname:'/query-controlado-pelo-visitante/', search:'?email=nao-enviar@example.test', reloaded:false, reload(){this.reloaded=true;} },
     addEventListener(type, listener) { windowHandlers[type] = listener; },
   };
-  vm.runInNewContext(code, { document, window, Date: class extends Date { static now() { return now; } } });
+  vm.runInNewContext(code, { document, window, URL, Date: class extends Date { static now() { return now; } } });
   return { notice, controls, handlers, inserted, map, window, windowHandlers, cookies, links, main };
 }
 test('banner sem consentimento move o foco para a primeira ação de privacidade', () => {
@@ -211,37 +214,61 @@ test('rejeitar e depois aceitar reabilita GA4 na própria página', () => {
   assert.equal(event[2].content_id, 'profile');
 });
 
-function clickContact(s, href) {
+function clickContact(s, channel, placement = 'contact_header', service = 'geral', href = 'https://wa.me/5531999999999?text=mensagem_privada') {
   s.handlers['document:click']({
     target: { closest(selector) {
-      assert.equal(selector, 'a[href]');
-      return { getAttribute(name) { assert.equal(name, 'href'); return href; } };
+      assert.equal(selector, 'a[data-contact-channel]');
+      return {
+        dataset: { contactChannel: channel, contactPlacement: placement, contactService: service },
+        href,
+        getAttribute() { throw Error('href e texto do link não podem ser lidos pela telemetria'); },
+      };
     } }
   });
 }
 
 test('sem consentimento, cliques de contato não ativam eventos nem tags', () => {
   const s = setup({ id: 'G-ABCDEF1234' });
-  clickContact(s, 'https://web.whatsapp.com/send?phone=5531999999999');
-  clickContact(s, 'mailto:cliente@example.org');
+  for (const channel of ['whatsapp', 'phone', 'email', 'contact_form_nav']) clickContact(s, channel);
   assert.equal(s.window.dataLayer, undefined);
   assert.equal(s.inserted.length, 0);
 });
 
-test('com consentimento, mede canais de contato sem transmitir dados pessoais', () => {
-  const s = setup({ id: 'G-ABCDEF1234' });
+test('com consentimento, mede canal, posição e serviço da lista fechada sem transmitir dados pessoais', () => {
+  const s = setup({ id: 'G-ABCDEF1234', canonical: 'https://ajnengenharia.com.br/emissao-ltcat?email=ignorar@example.test' });
   s.handlers['accept:click']();
-  clickContact(s, 'https://web.whatsapp.com/send?phone=5531999999999');
-  clickContact(s, 'https://wa.me/5531999999999');
-  clickContact(s, 'tel:+5531988888888');
-  clickContact(s, 'mailto:cliente@example.org?subject=orcamento');
-  clickContact(s, 'https://example.org/um-link');
-  const events = s.window.dataLayer.map(args => [...args]).filter(args => args[0] === 'event' && args[1] === 'contact_channel_click');
-  assert.deepEqual(events.map(args => args[2].channel).join(','), 'whatsapp,whatsapp,phone,email');
+  const cases = [
+    ['whatsapp','hero_primary','ltcat'],
+    ['contact_form_nav','hero_secondary','ltcat'],
+    ['whatsapp','service_footer','ltcat'],
+    ['whatsapp','floating_button','ltcat'],
+    ['phone','contact_info','geral'],
+    ['email','contact_footer','geral'],
+  ];
+  for (const [channel, placement, service] of cases) clickContact(s, channel, placement, service);
+  clickContact(s, 'olhe-esse-canal');
+  clickContact(s, 'whatsapp', 'telefone-pessoal-5531999999999');
+  clickContact(s, 'whatsapp', 'contact_header', 'cliente@example.test');
+  const calls = Array.from(s.window.dataLayer, args => [...args]);
+  const events = calls.filter(args => args[0] === 'event' && args[1] === 'contact_channel_click');
+  assert.deepEqual(events.map(([, , {channel, placement, service_id}]) => [channel, placement, service_id]), cases);
   for (const event of events) {
-    assert.equal(event[2].page_path, '/contato/');
-    assert.deepEqual(Object.keys(event[2]).sort().join(','), 'channel,page_path');
-    assert.doesNotMatch(JSON.stringify(event), /5531999999999|5531988888888|cliente@example.org/);
+    assert.equal(event[2].page_path, '/emissao-ltcat/');
+    assert.deepEqual(Object.keys(event[2]).sort().join(','), 'channel,page_path,placement,service_id');
+  }
+  const cfg = calls.find(args => args[0] === 'config')[2];
+  assert.equal(cfg.page_location, '/emissao-ltcat/');
+  assert.equal(cfg.page_referrer, '');
+  assert.equal(cfg.send_page_view, false);
+  assert.doesNotMatch(JSON.stringify(calls), /5531999999999|@example.test|mensagem_privada|https:\/\//);
+});
+
+test('não ativa a tag sem caminho canônico estático válido', () => {
+  for (const canonical of [null, 'https://ajnengenharia.com.br/pessoa%40example.test/']) {
+    const s = setup({ id: 'G-ABCDEF1234', canonical });
+    s.handlers['accept:click']();
+    assert.equal(s.window.dataLayer, undefined);
+    assert.equal(s.inserted.length, 0);
   }
 });
 
@@ -250,7 +277,7 @@ test('revogação bloqueia novos cliques de contato antes do recarregamento', ()
   s.handlers['reopen:click']();
   s.controls.analytics.checked = false;
   s.handlers['save:click']();
-  clickContact(s, 'tel:+5531988888888');
+  clickContact(s, 'phone', 'contact_info');
   const events = s.window.dataLayer.map(args => [...args]).filter(args => args[0] === 'event');
   assert.equal(events.length, 0);
 });
